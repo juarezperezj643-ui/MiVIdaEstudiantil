@@ -1,0 +1,3794 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#6a11cb">
+    <meta name="description" content="Organiza tu vida universitaria en UPMH">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Mi Vida UPMH">
+    <title>Mi Vida UPMH</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #6a11cb;
+            --secondary-color: #2575fc;
+            --accent-color: #ff6b6b;
+            --light-color: #f8f9fa;
+            --dark-color: #2d3436;
+            --success-color: #00b894;
+            --warning-color: #fdcb6e;
+            --danger-color: #e17055;
+            --card-shadow: 0 8px 32px rgba(106, 17, 203, 0.15);
+            --gradient: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            --gradient-hover: linear-gradient(135deg, #7c23dd 0%, #3686ff 100%);
+            --radius: 20px;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            
+            /* Tema claro */
+            --bg-primary: linear-gradient(180deg, #f5f7fa 0%, #e8ecf1 100%);
+            --bg-secondary: rgba(255, 255, 255, 0.9);
+            --text-primary: #2d3436;
+            --text-secondary: #636e72;
+            --border-color: rgba(106, 17, 203, 0.08);
+            --shadow-color: rgba(106, 17, 203, 0.08);
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.3);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: linear-gradient(180deg, #0f0c29 0%, #302b63 100%);
+            --bg-secondary: rgba(22, 33, 62, 0.8);
+            --text-primary: #ecf0f1;
+            --text-secondary: #b2bec3;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --card-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            --shadow-color: rgba(0, 0, 0, 0.3);
+            --glass-bg: rgba(22, 33, 62, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+        }
+
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 90px;
+            transition: all 0.5s ease;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(106, 17, 203, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(37, 117, 252, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            width: 100%;
+            padding: 0 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header Móvil */
+        .mobile-header {
+            background: var(--gradient);
+            color: white;
+            padding: 1.5rem 1.2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 30px rgba(106, 17, 203, 0.3);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            animation: slideDown 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .header-content {
+            max-width: 100%;
+        }
+
+        .header-main {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .app-icon {
+            font-size: 2rem;
+            background: rgba(255, 255, 255, 0.2);
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .app-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .app-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin: 0;
+            letter-spacing: -0.5px;
+        }
+
+        .app-subtitle {
+            font-size: 0.75rem;
+            margin: 0;
+            opacity: 0.85;
+            font-weight: 400;
+        }
+
+        .user-menu {
+            display: flex;
+            gap: 12px;
+        }
+
+        .user-menu i {
+            font-size: 1.2rem;
+            padding: 12px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.15);
+            transition: var(--transition);
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+            touch-action: manipulation;
+            -webkit-user-select: none;
+            user-select: none;
+            min-width: 44px;
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .user-menu i:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .user-menu i:active {
+            transform: translateY(0) scale(0.95);
+        }
+
+        .date-display {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Navegación inferior */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            display: flex;
+            justify-content: space-around;
+            padding: 16px 0 20px 0;
+            box-shadow: 0 -8px 32px rgba(106, 17, 203, 0.15);
+            z-index: 100;
+            border-top-left-radius: 30px;
+            border-top-right-radius: 30px;
+            border: 1px solid var(--glass-border);
+            border-bottom: none;
+            transition: var(--transition);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 12px 16px;
+            border-radius: 16px;
+            position: relative;
+            cursor: pointer;
+            touch-action: manipulation;
+            -webkit-user-select: none;
+            user-select: none;
+            min-height: 48px;
+        }
+
+        .nav-item::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
+            background: var(--gradient);
+            border-radius: 0 0 3px 3px;
+            transition: var(--transition);
+        }
+
+        .nav-item.active::before {
+            width: 30px;
+        }
+
+        .nav-item.active {
+            color: var(--primary-color);
+            background: rgba(106, 17, 203, 0.08);
+        }
+
+        .nav-item:hover {
+            background: rgba(106, 17, 203, 0.05);
+            transform: translateY(-2px);
+        }
+
+        .nav-icon {
+            font-size: 1.4rem;
+            margin-bottom: 6px;
+            transition: var(--transition);
+        }
+
+        .nav-item.active .nav-icon {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 4px rgba(106, 17, 203, 0.3));
+            transform: scale(1.1);
+        }
+
+        .nav-item:not(.active) .nav-icon {
+            color: var(--text-secondary);
+        }
+
+        /* Sección de Bienvenida */
+        .welcome-card-new {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            border-radius: 24px;
+            padding: 0;
+            margin: 1.5rem 0;
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.4);
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .welcome-bg-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.08) 0%, transparent 60%);
+            animation: patternMove 20s ease-in-out infinite;
+        }
+
+        @keyframes patternMove {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            50% {
+                transform: translate(10px, -10px) scale(1.05);
+            }
+        }
+
+        .welcome-content {
+            position: relative;
+            z-index: 2;
+            padding: 2rem 1.5rem;
+        }
+
+        .welcome-greeting {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .greeting-emoji {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            animation: wave 2s ease-in-out infinite;
+            display: inline-block;
+        }
+
+        @keyframes wave {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            25% {
+                transform: rotate(20deg);
+            }
+            75% {
+                transform: rotate(-20deg);
+            }
+        }
+
+        .greeting-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 0 0 0.5rem 0;
+            color: white;
+            text-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+            letter-spacing: -0.5px;
+        }
+
+        .greeting-subtitle {
+            font-size: 1rem;
+            margin: 0;
+            color: rgba(255, 255, 255, 0.95);
+            font-weight: 500;
+        }
+
+        .quick-stats {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(20px);
+            border-radius: 16px;
+            padding: 1.2rem 0.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .quick-stat-item {
+            text-align: center;
+            flex: 1;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-label-small {
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-divider {
+            width: 1px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .motivation-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1rem 1.2rem;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .motivation-icon {
+            font-size: 1.5rem;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .motivation-text {
+            margin: 0;
+            color: white;
+            font-size: 0.9rem;
+            font-weight: 500;
+            flex: 1;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin: 1.5rem 0;
+            animation: fadeInUp 0.6s ease 0.3s both;
+        }
+
+        .stat-item {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: var(--radius);
+            padding: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 4px 20px rgba(106, 17, 203, 0.08);
+            border: 1px solid var(--glass-border);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 30px rgba(106, 17, 203, 0.15);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        [data-theme="dark"] .stat-item:hover {
+            background: rgba(22, 33, 62, 0.9);
+        }
+
+        .stat-icon {
+            font-size: 1.6rem;
+            width: 48px;
+            height: 48px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 4px 12px rgba(106, 17, 203, 0.3);
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+
+        .stat-item:hover .stat-icon {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 6px 20px rgba(106, 17, 203, 0.4);
+        }
+
+        .stat-info {
+            flex: 1;
+        }
+
+        .stat-value {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        /* Acciones Rápidas */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin: 1.5rem 0;
+            animation: fadeInUp 0.6s ease 0.4s both;
+        }
+
+        .action-btn {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: var(--radius);
+            padding: 1.5rem 0.8rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-primary);
+            box-shadow: 0 4px 20px rgba(106, 17, 203, 0.08);
+            border: 1px solid var(--glass-border);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            touch-action: manipulation;
+            -webkit-user-select: none;
+            user-select: none;
+            min-height: 48px;
+        }
+
+        .action-btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(106, 17, 203, 0.1), transparent);
+            transition: var(--transition);
+        }
+
+        .action-btn:hover::before {
+            left: 100%;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 35px rgba(106, 17, 203, 0.2);
+            background: var(--gradient);
+            color: white;
+            border-color: transparent;
+        }
+
+        .action-btn:active {
+            transform: translateY(-2px) scale(0.98);
+        }
+
+        .action-icon {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            height: 40px;
+        }
+
+        .action-emoji {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            height: 40px;
+        }
+
+        /* Cards Deslizables */
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 2rem 0 1.2rem 0;
+            animation: fadeIn 0.6s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .section-title h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            padding-left: 16px;
+        }
+
+        .section-title h3::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 24px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        .see-all {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--secondary-color);
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 12px;
+            background: rgba(37, 117, 252, 0.08);
+            transition: var(--transition);
+        }
+
+        .see-all:hover {
+            background: rgba(37, 117, 252, 0.15);
+            transform: translateX(3px);
+        }
+
+        .cards-scroll {
+            display: flex;
+            overflow-x: auto;
+            gap: 15px;
+            padding: 10px 0;
+            margin: 1rem 0;
+            scrollbar-width: none;
+        }
+
+        .cards-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            min-width: 300px;
+            box-shadow: 0 4px 24px rgba(106, 17, 203, 0.08);
+            border: 1px solid var(--glass-border);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(106, 17, 203, 0.03) 0%, transparent 70%);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 40px rgba(106, 17, 203, 0.15);
+            border-color: rgba(106, 17, 203, 0.2);
+        }
+
+        .card:active {
+            transform: translateY(-2px) scale(0.99);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .card h3 {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+        }
+
+        .task-item, .event-item, .person-item {
+            display: flex;
+            align-items: center;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .task-item:last-child, .event-item:last-child, .person-item:last-child {
+            border-bottom: none;
+        }
+
+        .task-checkbox {
+            margin-right: 10px;
+            width: 20px;
+            height: 20px;
+            accent-color: var(--primary-color);
+        }
+
+        .task-text {
+            flex-grow: 1;
+            font-size: 0.9rem;
+        }
+
+        .task-priority {
+            padding: 0.3rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .priority-high {
+            background: rgba(255, 107, 107, 0.2);
+            color: var(--danger-color);
+        }
+
+        .priority-medium {
+            background: rgba(253, 203, 110, 0.2);
+            color: #e17055;
+        }
+
+        .priority-low {
+            background: rgba(0, 184, 148, 0.2);
+            color: var(--success-color);
+        }
+
+        .event-time {
+            background: rgba(37, 117, 252, 0.1);
+            color: var(--secondary-color);
+            padding: 0.3rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.7rem;
+            margin-right: 10px;
+            font-weight: 600;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .person-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+
+        .person-info {
+            flex-grow: 1;
+        }
+
+        .person-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .person-relation {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+        }
+
+        /* Botones de acción en cards */
+        .card-actions {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            gap: 5px;
+        }
+
+        .action-btn-small {
+            background: rgba(0,0,0,0.1);
+            border: none;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            touch-action: manipulation;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        .action-btn-small:hover {
+            background: rgba(0,0,0,0.2);
+        }
+
+        .delete-btn {
+            color: var(--danger-color);
+        }
+
+        .edit-btn {
+            color: var(--secondary-color);
+        }
+
+        /* Bienestar Social */
+        .emotion-form {
+            background: var(--bg-secondary);
+            border-radius: var(--radius);
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+            box-shadow: var(--card-shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .emotion-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .emotion-tag {
+            padding: 0.8rem 1rem;
+            background: var(--bg-primary);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            border: 1px solid var(--border-color);
+            touch-action: manipulation;
+            -webkit-user-select: none;
+            user-select: none;
+            min-height: 44px;
+        }
+
+        .emotion-tag.active {
+            background: var(--primary-color);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .emoji {
+            font-size: 1rem;
+        }
+
+        .btn {
+            padding: 1rem 1.8rem;
+            border: none;
+            border-radius: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+            touch-action: manipulation;
+            -webkit-user-select: none;
+            user-select: none;
+            min-height: 48px;
+        }
+
+        .btn::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 4px 15px rgba(106, 17, 203, 0.3);
+        }
+
+        .btn-primary:hover {
+            background: var(--gradient-hover);
+            box-shadow: 0 8px 25px rgba(106, 17, 203, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0) scale(0.98);
+            box-shadow: 0 2px 10px rgba(106, 17, 203, 0.3);
+        }
+
+        .btn-danger {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        .btn-cancel {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .analysis-result {
+            background: var(--bg-primary);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .recommendation {
+            background: rgba(0, 184, 148, 0.1);
+            border-left: 4px solid var(--success-color);
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .modal-content {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            width: 100%;
+            max-width: 420px;
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--glass-border);
+            animation: modalAppear 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes modalAppear {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.2rem;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-primary);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 1.5rem;
+        }
+
+        .modal-actions .btn {
+            width: auto;
+            flex: 1;
+        }
+
+        /* Estados vacíos */
+        .empty-state {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: var(--text-secondary);
+        }
+
+        .empty-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #ddd;
+        }
+
+        /* Notificaciones */
+        .notification {
+            position: fixed;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--success-color);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 1000;
+            animation: notificationSlide 0.3s ease;
+            display: none;
+        }
+
+        @keyframes notificationSlide {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Header Móvil -->
+    <header class="mobile-header">
+        <div class="header-content">
+            <div class="header-main">
+                <div class="logo-section">
+                    <div class="app-icon">📚</div>
+                    <div class="app-info">
+                        <h1 class="app-title">Mi Vida UPMH</h1>
+                        <p class="app-subtitle">Tu asistente académico</p>
+                    </div>
+                </div>
+                <div class="user-menu">
+                    <i class="fas fa-bell" id="notifications-btn" style="cursor: pointer;"></i>
+                    <i class="fas fa-cog" id="settings-btn" style="cursor: pointer;"></i>
+                </div>
+            </div>
+            <div class="date-display" id="current-date">Cargando fecha...</div>
+        </div>
+    </header>
+
+    <!-- Notificación -->
+    <div class="notification" id="notification"></div>
+
+    <main class="container">
+        <!-- Sección de Inicio -->
+        <div id="page-inicio" class="page-section">
+        <!-- Tarjeta de Bienvenida -->
+        <div class="welcome-card-new">
+            <div class="welcome-bg-pattern"></div>
+            <div class="welcome-content">
+                <div class="welcome-greeting">
+                    <div class="greeting-emoji">👋</div>
+                    <h2 class="greeting-title">¡Hola de nuevo!</h2>
+                    <p class="greeting-subtitle" id="welcome-message">Cargando...</p>
+                </div>
+                
+                <div class="quick-stats">
+                    <div class="quick-stat-item">
+                        <div class="stat-number" id="quick-tasks-stat">0</div>
+                        <div class="stat-label-small">Tareas Hoy</div>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="quick-stat-item">
+                        <div class="stat-number" id="quick-events-stat">0</div>
+                        <div class="stat-label-small">Eventos</div>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="quick-stat-item">
+                        <div class="stat-number" id="quick-progress-stat">0%</div>
+                        <div class="stat-label-small">Completado</div>
+                    </div>
+                </div>
+
+                <div class="motivation-section">
+                    <div class="motivation-icon">✨</div>
+                    <p class="motivation-text" id="motivation-message">¡Sigue adelante con tus metas!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Estadísticas -->
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-icon">📚</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="task-count">0/0</div>
+                    <div class="stat-label">Tareas</div>
+                </div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-icon">❤️</div>
+                <div class="stat-info">
+                    <div class="stat-value" id="emotion-count">0</div>
+                    <div class="stat-label">Emociones</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Acciones Rápidas -->
+        <div class="quick-actions">
+            <button class="action-btn" id="add-task-btn">
+                <div class="action-emoji">📝</div>
+                <span>Nueva Tarea</span>
+            </button>
+            <button class="action-btn" id="add-event-btn">
+                <div class="action-emoji">📅</div>
+                <span>Agregar Evento</span>
+            </button>
+            <button class="action-btn" id="add-person-btn">
+                <div class="action-emoji">👥</div>
+                <span>Agregar Persona</span>
+            </button>
+            <button class="action-btn" id="add-emotion-btn">
+                <div class="action-emoji">😊</div>
+                <span>Registrar Emoción</span>
+            </button>
+        </div>
+
+        <!-- Tareas Pendientes -->
+        <div class="section-title">
+            <h3>Tareas Pendientes 📋</h3>
+            <a href="#" class="see-all" id="see-all-tasks">Ver todas</a>
+        </div>
+        <div class="cards-scroll" id="tasks-scroll">
+            <!-- Las tareas se cargarán dinámicamente -->
+        </div>
+
+        <!-- Próximos Eventos -->
+        <div class="section-title">
+            <h3>Próximos Eventos 🗓️</h3>
+            <a href="#" class="see-all" id="see-all-events">Ver todos</a>
+        </div>
+        <div class="cards-scroll" id="events-scroll">
+            <!-- Los eventos se cargarán dinámicamente -->
+        </div>
+
+        <!-- Personas Especiales -->
+        <div class="section-title">
+            <h3>Personas Especiales 👨‍👩‍👧‍👦</h3>
+            <a href="#" class="see-all" id="see-all-people">Ver todas</a>
+        </div>
+        <div class="cards-scroll" id="people-scroll">
+            <!-- Las personas se cargarán dinámicamente -->
+        </div>
+
+        <!-- Bienestar Social -->
+        <div class="section-title">
+            <h3>Bienestar Social ❤️</h3>
+        </div>
+
+        <div class="emotion-form">
+            <form id="emotion-form">
+                <div class="form-group">
+                    <label for="person-select">Persona:</label>
+                    <select id="person-select" class="form-control" required>
+                        <option value="">Selecciona una persona</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Emociones que sentiste:</label>
+                    <div class="emotion-tags">
+                        <span class="emotion-tag" data-emotion="Alegría">
+                            <span class="emoji">😊</span> Alegría
+                        </span>
+                        <span class="emotion-tag" data-emotion="Tristeza">
+                            <span class="emoji">😢</span> Tristeza
+                        </span>
+                        <span class="emotion-tag" data-emotion="Enojo">
+                            <span class="emoji">😠</span> Enojo
+                        </span>
+                        <span class="emotion-tag" data-emotion="Miedo">
+                            <span class="emoji">😨</span> Miedo
+                        </span>
+                        <span class="emotion-tag" data-emotion="Sorpresa">
+                            <span class="emoji">😲</span> Sorpresa
+                        </span>
+                        <span class="emotion-tag" data-emotion="Confianza">
+                            <span class="emoji">😌</span> Confianza
+                        </span>
+                        <span class="emotion-tag" data-emotion="Amor">
+                            <span class="emoji">❤️</span> Amor
+                        </span>
+                        <span class="emotion-tag" data-emotion="Frustración">
+                            <span class="emoji">😤</span> Frustración
+                        </span>
+                    </div>
+                    <input type="hidden" id="selected-emotions">
+                </div>
+                <div class="form-group">
+                    <label for="emotion-description">Descripción:</label>
+                    <textarea id="emotion-description" class="form-control" rows="3" placeholder="Describe la situación y tus sentimientos..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Registrar Emoción ✨</button>
+            </form>
+        </div>
+
+        <!-- Análisis de Relaciones -->
+        <div class="emotion-form">
+            <h3>Análisis de Relaciones 🔍</h3>
+            <div class="form-group">
+                <label for="analysis-person">Persona a analizar:</label>
+                <select id="analysis-person" class="form-control">
+                    <option value="">Todas las personas</option>
+                </select>
+            </div>
+            <button id="analyze-btn" class="btn btn-primary">Analizar Relación 📊</button>
+
+            <div id="analysis-result" class="analysis-result" style="display: none;">
+                <h4>Resultados del análisis:</h4>
+                <p id="analysis-text"></p>
+                <div id="recommendation" class="recommendation" style="display: none;">
+                    <h4>Recomendación 💡</h4>
+                    <p id="recommendation-text"></p>
+                </div>
+            </div>
+        </div>
+        </div>
+        <!-- Fin Sección de Inicio -->
+
+        <!-- Sección de Horario -->
+        <div id="page-horario" class="page-section" style="display: none;">
+            <div class="section-title">
+                <h3>Mi Horario 📅</h3>
+                <div style="display: flex; gap: 8px;">
+                    <button class="see-all" id="manage-classes-btn" style="padding: 10px 18px; background: rgba(255, 107, 107, 0.15); color: var(--danger-color);">🗑️ Gestionar</button>
+                    <button class="see-all" id="add-class-btn" style="padding: 10px 18px;">+ Agregar</button>
+                </div>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-icon">🕐</div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="classes-today">0</div>
+                        <div class="stat-label">Clases Hoy</div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">📚</div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="total-classes">0</div>
+                        <div class="stat-label">Clases Semanales</div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">⏰</div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="next-class-time">--:--</div>
+                        <div class="stat-label">Próxima Clase</div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="week-progress">0%</div>
+                        <div class="stat-label">Progreso Semanal</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 1.5rem;">
+                <div id="schedule-container"></div>
+            </div>
+        </div>
+        <!-- Fin Sección de Horario -->
+
+        <!-- Sección de Progreso -->
+        <div id="page-progreso" class="page-section" style="display: none;">
+            <div class="section-title">
+                <h3>Mi Progreso Académico 📊</h3>
+                <div style="display: flex; gap: 8px;">
+                    <button class="see-all" id="manage-subjects-btn" style="padding: 10px 18px; background: rgba(255, 107, 107, 0.15); color: var(--danger-color);">🗑️ Gestionar</button>
+                    <button class="see-all" id="add-subject-btn" style="padding: 10px 18px;">+ Agregar</button>
+                </div>
+            </div>
+
+            <div class="card" style="background: var(--gradient); color: white; text-align: center; padding: 2rem;">
+                <h3 style="margin-bottom: 1rem; opacity: 0.95;">Promedio General</h3>
+                <div style="font-size: 4rem; font-weight: 700; margin-bottom: 0.5rem; text-shadow: 0 4px 12px rgba(0,0,0,0.2);" id="overall-average">0.0</div>
+                <p style="opacity: 0.9; font-size: 1.1rem;" id="performance-message">Cargando...</p>
+                <div class="progress-bar" style="margin-top: 1rem; background: rgba(255,255,255,0.3);">
+                    <div class="progress-fill" id="overall-progress" style="width: 0%; background: white;"></div>
+                </div>
+            </div>
+
+            <div class="section-title">
+                <h3>Materias 📚</h3>
+            </div>
+
+            <div id="subjects-container"></div>
+
+            <div class="section-title">
+                <h3>Estadísticas del Semestre 📈</h3>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="completed-tasks-stat">0/0</div>
+                        <div class="stat-label">Tareas Completadas</div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">📚</div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="total-subjects-stat">0</div>
+                        <div class="stat-label">Materias Cursando</div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">🏆</div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="approved-subjects">0</div>
+                        <div class="stat-label">Materias Aprobadas</div>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon">⏰</div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="study-hours">0h</div>
+                        <div class="stat-label">Horas de Estudio</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Fin Sección de Progreso -->
+
+        <!-- Sección de Bienestar -->
+        <div id="page-bienestar" class="page-section" style="display: none;">
+            <div class="section-title">
+                <h3>Bienestar Social ❤️</h3>
+            </div>
+
+            <div class="emotion-form">
+                <form id="emotion-form-bienestar">
+                    <div class="form-group">
+                        <label for="person-select-bienestar">Persona:</label>
+                        <select id="person-select-bienestar" class="form-control" required>
+                            <option value="">Selecciona una persona</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Emociones que sentiste:</label>
+                        <div class="emotion-tags" id="emotion-tags-bienestar">
+                            <span class="emotion-tag" data-emotion="Alegría">
+                                <span class="emoji">😊</span> Alegría
+                            </span>
+                            <span class="emotion-tag" data-emotion="Tristeza">
+                                <span class="emoji">😢</span> Tristeza
+                            </span>
+                            <span class="emotion-tag" data-emotion="Enojo">
+                                <span class="emoji">😠</span> Enojo
+                            </span>
+                            <span class="emotion-tag" data-emotion="Amor">
+                                <span class="emoji">❤️</span> Amor
+                            </span>
+                            <span class="emotion-tag" data-emotion="Frustración">
+                                <span class="emoji">😤</span> Frustración
+                            </span>
+                            <span class="emotion-tag" data-emotion="Confianza">
+                                <span class="emoji">🤝</span> Confianza
+                            </span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="emotion-description-bienestar">Describe cómo te sientes:</label>
+                        <textarea id="emotion-description-bienestar" class="form-control" rows="4" placeholder="¿Qué pasó? ¿Cómo te sentiste?" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Registrar Emoción 💝</button>
+                </form>
+            </div>
+
+            <div class="section-title" style="margin-top: 2rem;">
+                <h3>Análisis de Relaciones 🔍</h3>
+            </div>
+
+            <div class="card">
+                <p style="margin-bottom: 1rem; color: var(--text-secondary);">Analiza tus relaciones y obtén recomendaciones personalizadas</p>
+                <button class="btn btn-primary" id="analyze-btn-bienestar">Analizar Mis Relaciones 🧠</button>
+                <div id="analysis-result-bienestar"></div>
+            </div>
+
+            <div class="section-title" style="margin-top: 2rem;">
+                <h3>Mis Emociones Registradas 📝</h3>
+                <div style="display: flex; gap: 8px;">
+                    <button class="see-all" id="toggle-view-btn" style="padding: 10px 18px;">
+                        <i class="fas fa-th-list"></i> Por Persona
+                    </button>
+                </div>
+            </div>
+
+            <!-- Controles de Filtro y Búsqueda -->
+            <div class="card" style="margin-bottom: 1rem;">
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <div class="form-group" style="margin: 0;">
+                        <label style="font-size: 0.85rem; font-weight: 600; margin-bottom: 0.5rem; display: block;">
+                            🔍 Buscar en emociones
+                        </label>
+                        <input type="text" id="emotions-search" class="form-control" placeholder="Buscar por persona o descripción...">
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <div class="form-group" style="margin: 0;">
+                            <label style="font-size: 0.85rem; font-weight: 600; margin-bottom: 0.5rem; display: block;">
+                                👤 Filtrar por persona
+                            </label>
+                            <select id="filter-person" class="form-control">
+                                <option value="">Todas las personas</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group" style="margin: 0;">
+                            <label style="font-size: 0.85rem; font-weight: 600; margin-bottom: 0.5rem; display: block;">
+                                📅 Ordenar por
+                            </label>
+                            <select id="sort-emotions" class="form-control">
+                                <option value="date-desc">Más recientes</option>
+                                <option value="date-asc">Más antiguos</option>
+                                <option value="person">Persona (A-Z)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vista Cronológica -->
+            <div id="emotions-timeline-view"></div>
+
+            <!-- Vista Agrupada por Persona -->
+            <div id="emotions-grouped-view" style="display: none;"></div>
+        </div>
+        <!-- Fin Sección de Bienestar -->
+    </main>
+
+    <!-- Navegación Inferior -->
+    <nav class="bottom-nav">
+        <a href="#" class="nav-item active" data-page="inicio">
+            <i class="fas fa-home nav-icon"></i>
+            <span>Inicio</span>
+        </a>
+        <a href="#" class="nav-item" data-page="horario">
+            <i class="fas fa-calendar nav-icon"></i>
+            <span>Horario</span>
+        </a>
+        <a href="#" class="nav-item" data-page="progreso">
+            <i class="fas fa-chart-bar nav-icon"></i>
+            <span>Progreso</span>
+        </a>
+        <a href="#" class="nav-item" data-page="bienestar">
+            <i class="fas fa-heart nav-icon"></i>
+            <span>Bienestar</span>
+        </a>
+    </nav>
+
+    <!-- Modal para Agregar Tarea -->
+    <div class="modal" id="task-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Nueva Tarea 📝</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="task-form">
+                <div class="form-group">
+                    <label for="task-title">Título</label>
+                    <input type="text" id="task-title" class="form-control" placeholder="Ej: Proyecto de Programación" required>
+                </div>
+                <div class="form-group">
+                    <label for="task-description">Descripción</label>
+                    <textarea id="task-description" class="form-control" rows="3" placeholder="Detalles de la tarea..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="task-priority">Prioridad</label>
+                    <select id="task-priority" class="form-control">
+                        <option value="low">🟢 Baja</option>
+                        <option value="medium">🟡 Media</option>
+                        <option value="high">🔴 Alta</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="task-deadline">Fecha límite</label>
+                    <input type="date" id="task-deadline" class="form-control">
+                </div>
+                <button type="submit" class="btn btn-primary">Agregar Tarea ✅</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para Agregar Persona -->
+    <div class="modal" id="person-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Agregar Persona 👥</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="person-form">
+                <div class="form-group">
+                    <label for="person-name">Nombre</label>
+                    <input type="text" id="person-name" class="form-control" placeholder="Nombre de la persona" required>
+                </div>
+                <div class="form-group">
+                    <label for="person-relation">Relación</label>
+                    <select id="person-relation" class="form-control" required>
+                        <option value="">Selecciona una relación</option>
+                        <option value="Amigo/a">👫 Amigo/a</option>
+                        <option value="Pareja">💑 Pareja</option>
+                        <option value="Familiar">👨‍👩‍👧‍👦 Familiar</option>
+                        <option value="Compañero/a de clase">🎓 Compañero/a de clase</option>
+                        <option value="Profesor/a">👨‍🏫 Profesor/a</option>
+                        <option value="Mentor">🧠 Mentor</option>
+                        <option value="Otro">❓ Otro</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Agregar Persona ✅</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para Agregar Evento -->
+    <div class="modal" id="event-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Nuevo Evento 📅</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="event-form">
+                <div class="form-group">
+                    <label for="event-title">Título</label>
+                    <input type="text" id="event-title" class="form-control" placeholder="Ej: Clase de Programación" required>
+                </div>
+                <div class="form-group">
+                    <label for="event-date">Fecha</label>
+                    <input type="date" id="event-date" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="event-time">Hora</label>
+                    <input type="time" id="event-time" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="event-description">Descripción</label>
+                    <textarea id="event-description" class="form-control" rows="3" placeholder="Detalles del evento..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Agregar Evento ✅</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para Agregar Clase -->
+    <div class="modal" id="class-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Agregar Clase 📚</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="class-form">
+                <div class="form-group">
+                    <label for="class-name">Nombre de la Clase</label>
+                    <input type="text" id="class-name" class="form-control" placeholder="Ej: Cálculo Diferencial" required>
+                </div>
+                <div class="form-group">
+                    <label for="class-day">Día de la Semana</label>
+                    <select id="class-day" class="form-control" required>
+                        <option value="">Selecciona un día</option>
+                        <option value="Lunes">Lunes</option>
+                        <option value="Martes">Martes</option>
+                        <option value="Miércoles">Miércoles</option>
+                        <option value="Jueves">Jueves</option>
+                        <option value="Viernes">Viernes</option>
+                        <option value="Sábado">Sábado</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="class-time">Hora de Inicio</label>
+                    <input type="time" id="class-time" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="class-location">Ubicación</label>
+                    <input type="text" id="class-location" class="form-control" placeholder="Ej: Aula 201" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Agregar Clase ✅</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para Agregar Materia -->
+    <div class="modal" id="subject-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Agregar Materia 📖</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="subject-form">
+                <div class="form-group">
+                    <label for="subject-name">Nombre de la Materia</label>
+                    <input type="text" id="subject-name" class="form-control" placeholder="Ej: Programación Avanzada" required>
+                </div>
+                <div class="form-group">
+                    <label for="subject-grade">Calificación (0-10)</label>
+                    <input type="number" id="subject-grade" class="form-control" min="0" max="10" step="0.1" placeholder="8.5" required>
+                </div>
+                <div class="form-group">
+                    <label for="subject-credits">Créditos</label>
+                    <input type="number" id="subject-credits" class="form-control" min="1" max="12" placeholder="6" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Agregar Materia ✅</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Confirmación de Eliminación -->
+    <div class="modal" id="delete-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="delete-title">Confirmar Eliminación 🗑️</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <p id="delete-message">¿Estás seguro de que quieres eliminar este elemento?</p>
+            <div class="modal-actions">
+                <button class="btn btn-cancel" id="cancel-delete">Cancelar</button>
+                <button class="btn btn-danger" id="confirm-delete">Eliminar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========== DATOS Y ESTADO ==========
+        let appData = {
+            tasks: [
+                { id: 1, title: "Proyecto de Bases de Datos", completed: false, priority: "high", deadline: "2023-10-20", description: "Entregar el proyecto final" },
+                { id: 2, title: "Ensayo de Ética", completed: false, priority: "medium", deadline: "2023-10-18", description: "Ensayo sobre dilemas éticos" },
+                { id: 3, title: "Ejercicios de Cálculo", completed: true, priority: "low", deadline: "2023-10-15", description: "Capítulo 5 ejercicios 1-10" }
+            ],
+            events: [
+                { id: 1, title: "Clase de Programación", date: "2023-10-16", time: "15:30", description: "Aula 304" },
+                { id: 2, title: "Reunión equipo proyecto", date: "2023-10-16", time: "17:00", description: "Biblioteca central" },
+                { id: 3, title: "Entrega de tarea de Física", date: "2023-10-17", time: "23:59", description: "Subir al campus virtual" }
+            ],
+            people: [
+                { id: 1, name: "Ana García", relation: "Amigo/a", emoji: "👫" },
+                { id: 2, name: "Carlos Mendoza", relation: "Pareja", emoji: "💑" },
+                { id: 3, name: "Prof. Rodríguez", relation: "Profesor/a", emoji: "👨‍🏫" }
+            ],
+            emotions: [
+                { id: 1, person: "Ana García", date: "2023-10-15", emotions: ["Alegría", "Confianza"], description: "Pasamos un buen rato estudiando juntas" },
+                { id: 2, person: "Carlos Mendoza", date: "2023-10-14", emotions: ["Amor", "Alegría"], description: "Cenamos juntos y hablamos de nuestro futuro" },
+                { id: 3, person: "Prof. Rodríguez", date: "2023-10-12", emotions: ["Frustración", "Enojo"], description: "No entendí bien la explicación en clase" }
+            ],
+            schedule: [
+                { id: 1, name: "Cálculo Diferencial", day: "Lunes", time: "08:00", location: "Aula 201" },
+                { id: 2, name: "Programación I", day: "Lunes", time: "10:00", location: "Lab 3" },
+                { id: 3, name: "Bases de Datos", day: "Lunes", time: "14:00", location: "Aula 305" },
+                { id: 4, name: "Ética Profesional", day: "Martes", time: "09:00", location: "Aula 102" },
+                { id: 5, name: "Física", day: "Martes", time: "11:00", location: "Aula 204" },
+                { id: 6, name: "Cálculo Diferencial", day: "Miércoles", time: "08:00", location: "Aula 201" },
+                { id: 7, name: "Programación I", day: "Miércoles", time: "10:00", location: "Lab 3" },
+                { id: 8, name: "Ética Profesional", day: "Jueves", time: "09:00", location: "Aula 102" },
+                { id: 9, name: "Bases de Datos", day: "Jueves", time: "14:00", location: "Aula 305" },
+                { id: 10, name: "Inglés", day: "Viernes", time: "10:00", location: "Aula 401" },
+                { id: 11, name: "Desarrollo Web", day: "Viernes", time: "12:00", location: "Lab 2" }
+            ],
+            subjects: [
+                { id: 1, name: "Cálculo Diferencial", grade: 9.2, credits: 8 },
+                { id: 2, name: "Programación I", grade: 9.5, credits: 6 },
+                { id: 3, name: "Bases de Datos", grade: 8.8, credits: 6 },
+                { id: 4, name: "Ética Profesional", grade: 8.5, credits: 4 },
+                { id: 5, name: "Física", grade: 7.9, credits: 8 },
+                { id: 6, name: "Inglés", grade: 8.4, credits: 4 }
+            ]
+        };
+
+        // Variables para el sistema de eliminación
+        let itemToDelete = null;
+        let deleteType = null;
+
+        // ========== TEMA OSCURO ==========
+        function toggleDarkMode(enabled) {
+            if (enabled) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('darkMode', 'true');
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('darkMode', 'false');
+            }
+        }
+
+        function loadTheme() {
+            const isDarkMode = localStorage.getItem('darkMode') === 'true';
+            if (isDarkMode) {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        }
+
+        // ========== INICIALIZACIÓN ==========
+        document.addEventListener('DOMContentLoaded', function() {
+            loadTheme();
+            loadInstitutionName();
+            initializeApp();
+            setupEventListeners();
+            renderAllData();
+            setupGlobalDeleteListeners();
+        });
+
+        // Event delegation global para todos los botones de eliminar
+        function setupGlobalDeleteListeners() {
+            document.body.addEventListener('click', function(e) {
+                let target = e.target;
+                let deleteBtn = null;
+                
+                // Buscar el botón de eliminar subiendo en el DOM
+                while (target && target !== document.body) {
+                    if (target.classList && target.classList.contains('delete-btn')) {
+                        deleteBtn = target;
+                        break;
+                    }
+                    target = target.parentElement;
+                }
+                
+                if (!deleteBtn) return;
+                
+                e.preventDefault();
+                e.stopPropagation();
+                
+                const idAttr = deleteBtn.getAttribute('data-id');
+                const type = deleteBtn.getAttribute('data-type');
+                
+                console.log('Botón eliminar clickeado - Tipo:', type, 'ID attr:', idAttr);
+                
+                if (!idAttr || !type) {
+                    console.log('ID o tipo inválido - ID:', idAttr, 'Tipo:', type);
+                    return;
+                }
+                
+                const id = parseInt(idAttr);
+                
+                if (isNaN(id)) {
+                    console.log('ID no es un número válido:', idAttr);
+                    return;
+                }
+                
+                let item = null;
+                let name = '';
+                
+                if (type === 'class') {
+                    console.log('Buscando clase con ID:', id, 'en', appData.schedule.length, 'clases');
+                    item = appData.schedule.find(c => c.id === id);
+                    name = item ? item.name : '';
+                } else if (type === 'subject') {
+                    console.log('Buscando materia con ID:', id, 'en', appData.subjects.length, 'materias');
+                    item = appData.subjects.find(s => s.id === id);
+                    name = item ? item.name : '';
+                } else if (type === 'task') {
+                    item = appData.tasks.find(t => t.id === id);
+                    name = item ? item.title : '';
+                } else if (type === 'event') {
+                    item = appData.events.find(ev => ev.id === id);
+                    name = item ? item.title : '';
+                } else if (type === 'person') {
+                    item = appData.people.find(p => p.id === id);
+                    name = item ? item.name : '';
+                } else if (type === 'emotion') {
+                    item = appData.emotions.find(em => em.id === id);
+                    name = item ? `Emoción sobre ${item.person}` : '';
+                }
+                
+                console.log('Item encontrado:', item);
+                
+                if (item) {
+                    openDeleteModal(type, id, name);
+                } else {
+                    console.log('No se encontró el elemento con ID:', id, 'tipo:', type);
+                    showNotification('Error: No se encontró el elemento a eliminar', 'error');
+                }
+            });
+        }
+
+        function initializeApp() {
+            // Cargar datos guardados
+            const savedData = localStorage.getItem('upmhAppData');
+            if (savedData) {
+                appData = JSON.parse(savedData);
+            }
+
+            // Actualizar fecha y hora
+            updateDateTime();
+            setInterval(updateDateTime, 60000);
+
+            // Actualizar mensaje de bienvenida
+            updateWelcomeMessage();
+        }
+
+        function setupEventListeners() {
+            // Modales
+            document.getElementById('add-task-btn').addEventListener('click', openTaskModal);
+            document.getElementById('add-person-btn').addEventListener('click', openPersonModal);
+            document.getElementById('add-event-btn').addEventListener('click', openEventModal);
+            document.getElementById('add-emotion-btn').addEventListener('click', scrollToEmotions);
+
+            // Formularios
+            document.getElementById('task-form').addEventListener('submit', handleTaskSubmit);
+            document.getElementById('person-form').addEventListener('submit', handlePersonSubmit);
+            document.getElementById('event-form').addEventListener('submit', handleEventSubmit);
+            document.getElementById('emotion-form').addEventListener('submit', handleEmotionSubmit);
+            document.getElementById('analyze-btn').addEventListener('click', analyzeRelationships);
+            document.getElementById('class-form').addEventListener('submit', handleClassSubmit);
+            document.getElementById('subject-form').addEventListener('submit', handleSubjectSubmit);
+
+            // Eliminación
+            document.getElementById('cancel-delete').addEventListener('click', closeDeleteModal);
+            document.getElementById('confirm-delete').addEventListener('click', confirmDelete);
+
+            // Cerrar modales
+            document.querySelectorAll('.close-modal').forEach(btn => {
+                btn.addEventListener('click', closeAllModals);
+            });
+
+            // Navegación
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const page = this.getAttribute('data-page');
+                    navigateToPage(page);
+                });
+            });
+
+            // Botones del header
+            document.getElementById('notifications-btn').addEventListener('click', showNotificationsModal);
+            document.getElementById('settings-btn').addEventListener('click', showSettingsModal);
+
+            // Ver todos
+            document.getElementById('see-all-tasks').addEventListener('click', function(e) {
+                e.preventDefault();
+                showAllItems('tasks');
+            });
+            document.getElementById('see-all-events').addEventListener('click', function(e) {
+                e.preventDefault();
+                showAllItems('events');
+            });
+            document.getElementById('see-all-people').addEventListener('click', function(e) {
+                e.preventDefault();
+                showAllItems('people');
+            });
+
+            // Botones de agregar y gestionar clase y materia (se agregan con delegación de eventos)
+            document.addEventListener('click', function(e) {
+                if (e.target && e.target.id === 'add-class-btn') {
+                    openClassModal();
+                }
+                if (e.target && e.target.id === 'add-subject-btn') {
+                    openSubjectModal();
+                }
+                if (e.target && e.target.id === 'manage-classes-btn') {
+                    showManageClassesModal();
+                }
+                if (e.target && e.target.id === 'manage-subjects-btn') {
+                    showManageSubjectsModal();
+                }
+                
+                // Toggle person emotions (delegación para elementos dinámicos)
+                let target = e.target;
+                while (target && target !== document.body) {
+                    if (target.classList && target.classList.contains('toggle-person-emotions-btn')) {
+                        const personName = target.getAttribute('data-person');
+                        if (personName) {
+                            togglePersonEmotions(personName);
+                        }
+                        break;
+                    }
+                    target = target.parentElement;
+                }
+            });
+
+            // Agregar soporte para touch events en elementos interactivos
+            addTouchSupport();
+        }
+
+        // ========== SOPORTE TOUCH PARA MÓVILES ==========
+        function addTouchSupport() {
+            // Prevenir el delay de 300ms en iOS y Android
+            const interactiveElements = [
+                '.nav-item',
+                '.action-btn',
+                '.action-btn-small',
+                '.emotion-tag',
+                '.btn',
+                '.user-menu i',
+                '.toggle-person-emotions-btn'
+            ];
+
+            interactiveElements.forEach(selector => {
+                document.addEventListener('touchstart', function(e) {
+                    let target = e.target;
+                    while (target && target !== document.body) {
+                        if (target.matches && target.matches(selector)) {
+                            // Agregar clase visual de feedback táctil
+                            target.style.opacity = '0.7';
+                            break;
+                        }
+                        target = target.parentElement;
+                    }
+                }, { passive: true });
+
+                document.addEventListener('touchend', function(e) {
+                    let target = e.target;
+                    while (target && target !== document.body) {
+                        if (target.matches && target.matches(selector)) {
+                            // Restaurar opacidad
+                            setTimeout(() => {
+                                target.style.opacity = '';
+                            }, 150);
+                            break;
+                        }
+                        target = target.parentElement;
+                    }
+                }, { passive: true });
+            });
+        }
+
+        // ========== RENDERIZADO ==========
+        function renderAllData() {
+            renderTasks();
+            renderEvents();
+            renderPeople();
+            updateStats();
+            populatePersonSelects();
+            renderSchedule();
+            renderSubjects();
+        }
+
+        function renderSchedule() {
+            const container = document.getElementById('schedule-container');
+            if (!container) return;
+
+            const days = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+            const dayEmojis = {
+                'Lunes': '📘',
+                'Martes': '📗',
+                'Miércoles': '📙',
+                'Jueves': '📕',
+                'Viernes': '📔',
+                'Sábado': '📓'
+            };
+
+            let html = '';
+            days.forEach(day => {
+                const dayClasses = appData.schedule.filter(c => c.day === day);
+                if (dayClasses.length > 0 || day === 'Lunes') {
+                    html += `
+                        <div class="card" style="margin-bottom: 1rem;">
+                            <div class="card-header">
+                                <div class="card-icon">${dayEmojis[day]}</div>
+                                <h3>${day}</h3>
+                            </div>
+                            ${dayClasses.length === 0 ? `
+                                <div class="empty-state" style="padding: 1rem;">
+                                    <p style="color: var(--text-secondary); margin: 0;">Sin clases programadas</p>
+                                </div>
+                            ` : dayClasses.sort((a, b) => a.time.localeCompare(b.time)).map(cls => `
+                                <div class="event-item">
+                                    <div class="event-time">${cls.time}</div>
+                                    <div class="event-text" style="flex: 1;">${cls.name} - ${cls.location}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                }
+            });
+
+            container.innerHTML = html;
+            updateScheduleStats();
+        }
+
+        function renderSubjects() {
+            const container = document.getElementById('subjects-container');
+            if (!container) return;
+
+            if (appData.subjects.length === 0) {
+                container.innerHTML = `
+                    <div class="card">
+                        <div class="empty-state">
+                            <div class="empty-icon">📚</div>
+                            <p>No hay materias registradas</p>
+                        </div>
+                    </div>
+                `;
+                updateProgressStats();
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="card">
+                    ${appData.subjects.map(subject => {
+                        const percentage = (subject.grade / 10) * 100;
+                        let gradientColor = 'linear-gradient(90deg, var(--primary-color), var(--secondary-color))';
+                        
+                        if (subject.grade < 6) {
+                            gradientColor = 'linear-gradient(90deg, var(--danger-color), var(--warning-color))';
+                        } else if (subject.grade < 8) {
+                            gradientColor = 'linear-gradient(90deg, var(--warning-color), var(--primary-color))';
+                        }
+
+                        return `
+                            <div style="margin-bottom: 1.2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-color);">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                                    <div style="flex: 1;">
+                                        <span style="font-weight: 600; font-size: 0.95rem;">${subject.name}</span>
+                                        <span style="font-size: 0.75rem; color: var(--text-secondary); margin-left: 8px;">
+                                            ${subject.credits} créditos
+                                        </span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 8px;">
+                                        <span style="font-weight: 700; font-size: 1.1rem; color: var(--primary-color);">${subject.grade.toFixed(1)}</span>
+                                    </div>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: ${percentage}%; background: ${gradientColor};"></div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+
+            updateProgressStats();
+        }
+
+        function renderTasks() {
+            const container = document.getElementById('tasks-scroll');
+            const pendingTasks = appData.tasks.filter(task => !task.completed);
+
+            if (pendingTasks.length === 0) {
+                container.innerHTML = `
+                    <div class="card">
+                        <div class="empty-state">
+                            <div class="empty-icon">🎉</div>
+                            <p>¡No tienes tareas pendientes!</p>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = pendingTasks.map(task => `
+                <div class="card">
+                    <div class="card-actions">
+                        <button class="action-btn-small delete-btn" data-id="${task.id}" data-type="task">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                    <div class="task-item">
+                        <input type="checkbox" class="task-checkbox" data-id="${task.id}" ${task.completed ? 'checked' : ''}>
+                        <div class="task-text">${task.title}</div>
+                        <div class="task-priority priority-${task.priority}">
+                            ${task.priority === 'high' ? '🔴' : task.priority === 'medium' ? '🟡' : '🟢'} ${task.priority}
+                        </div>
+                    </div>
+                    ${task.deadline ? `<div style="font-size: 0.8rem; color: #777; margin-top: 5px;">📅 ${formatDate(task.deadline)}</div>` : ''}
+                    ${task.description ? `<div style="font-size: 0.8rem; color: #777; margin-top: 5px;">${task.description}</div>` : ''}
+                </div>
+            `).join('');
+
+            // Agregar event listeners a los checkboxes
+            document.querySelectorAll('.task-checkbox').forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const taskId = parseInt(this.getAttribute('data-id'));
+                    toggleTaskCompletion(taskId);
+                });
+            });
+        }
+
+        function renderEvents() {
+            const container = document.getElementById('events-scroll');
+            const today = new Date().toISOString().split('T')[0];
+            const upcomingEvents = appData.events.filter(event => event.date >= today)
+                .sort((a, b) => new Date(a.date) - new Date(b.date))
+                .slice(0, 3);
+
+            if (upcomingEvents.length === 0) {
+                container.innerHTML = `
+                    <div class="card">
+                        <div class="empty-state">
+                            <div class="empty-icon">📅</div>
+                            <p>No hay eventos próximos</p>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = upcomingEvents.map(event => `
+                <div class="card">
+                    <div class="card-actions">
+                        <button class="action-btn-small delete-btn" data-id="${event.id}" data-type="event">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                    <div class="event-item">
+                        <div class="event-time">${event.time}</div>
+                        <div class="event-text">${event.title}</div>
+                    </div>
+                    <div style="font-size: 0.8rem; color: #777; margin-top: 5px;">
+                        📅 ${formatDate(event.date)} ${event.description ? `• ${event.description}` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderPeople() {
+            const container = document.getElementById('people-scroll');
+
+            if (appData.people.length === 0) {
+                container.innerHTML = `
+                    <div class="card">
+                        <div class="empty-state">
+                            <div class="empty-icon">👥</div>
+                            <p>No hay personas agregadas</p>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = appData.people.map(person => `
+                <div class="card">
+                    <div class="card-actions">
+                        <button class="action-btn-small delete-btn" data-id="${person.id}" data-type="person">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                    <div class="person-item">
+                        <div class="person-avatar">${person.emoji}</div>
+                        <div class="person-info">
+                            <div class="person-name">${person.name}</div>
+                            <div class="person-relation">${person.relation}</div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ========== FUNCIONALIDADES DE ELIMINACIÓN ==========
+        function openDeleteModal(type, id, name) {
+            itemToDelete = id;
+            deleteType = type;
+
+            const modal = document.getElementById('delete-modal');
+            const title = document.getElementById('delete-title');
+            const message = document.getElementById('delete-message');
+
+            let typeText = '';
+            if (type === 'task') {
+                typeText = 'tarea';
+            } else if (type === 'event') {
+                typeText = 'evento';
+            } else if (type === 'person') {
+                typeText = 'persona';
+            } else if (type === 'emotion') {
+                typeText = 'emoción';
+            } else if (type === 'class') {
+                typeText = 'clase';
+            } else if (type === 'subject') {
+                typeText = 'materia';
+            } else {
+                typeText = 'elemento';
+            }
+
+            title.textContent = `Eliminar ${typeText} 🗑️`;
+            message.textContent = `¿Estás seguro de que quieres eliminar "${name}"? Esta acción no se puede deshacer.`;
+
+            modal.style.display = 'flex';
+        }
+
+        function closeDeleteModal() {
+            document.getElementById('delete-modal').style.display = 'none';
+            itemToDelete = null;
+            deleteType = null;
+        }
+
+        function confirmDelete() {
+            if (!itemToDelete || !deleteType) {
+                console.log('No hay elemento para eliminar');
+                closeDeleteModal();
+                return;
+            }
+
+            console.log('Confirmando eliminación:', deleteType, itemToDelete);
+
+            let deleted = false;
+
+            if (deleteType === 'task') {
+                const before = appData.tasks.length;
+                appData.tasks = appData.tasks.filter(task => task.id !== itemToDelete);
+                deleted = appData.tasks.length < before;
+            } else if (deleteType === 'event') {
+                const before = appData.events.length;
+                appData.events = appData.events.filter(event => event.id !== itemToDelete);
+                deleted = appData.events.length < before;
+            } else if (deleteType === 'person') {
+                const personToDelete = appData.people.find(p => p.id === itemToDelete);
+                if (personToDelete) {
+                    const before = appData.people.length;
+                    appData.people = appData.people.filter(person => person.id !== itemToDelete);
+                    appData.emotions = appData.emotions.filter(emotion => emotion.person !== personToDelete.name);
+                    deleted = appData.people.length < before;
+                }
+            } else if (deleteType === 'emotion') {
+                const before = appData.emotions.length;
+                appData.emotions = appData.emotions.filter(emotion => emotion.id !== itemToDelete);
+                deleted = appData.emotions.length < before;
+            } else if (deleteType === 'class') {
+                const before = appData.schedule.length;
+                appData.schedule = appData.schedule.filter(cls => cls.id !== itemToDelete);
+                deleted = appData.schedule.length < before;
+                console.log('Clases: antes=' + before + ', después=' + appData.schedule.length);
+            } else if (deleteType === 'subject') {
+                const before = appData.subjects.length;
+                appData.subjects = appData.subjects.filter(subj => subj.id !== itemToDelete);
+                deleted = appData.subjects.length < before;
+                console.log('Materias: antes=' + before + ', después=' + appData.subjects.length);
+            }
+
+            if (deleted) {
+                saveData();
+                renderAllData();
+                closeDeleteModal();
+                showNotification('Elemento eliminado correctamente 🗑️');
+            } else {
+                console.log('No se pudo eliminar el elemento');
+                closeDeleteModal();
+                showNotification('Error al eliminar el elemento', 'error');
+            }
+        }
+
+        function showAllItems(type) {
+            let title, items, emptyMessage, emptyIcon;
+
+            switch(type) {
+                case 'tasks':
+                    title = 'Todas las Tareas 📋';
+                    items = appData.tasks;
+                    emptyMessage = 'No hay tareas';
+                    emptyIcon = '📝';
+                    break;
+                case 'events':
+                    title = 'Todos los Eventos 📅';
+                    items = appData.events;
+                    emptyMessage = 'No hay eventos';
+                    emptyIcon = '🗓️';
+                    break;
+                case 'people':
+                    title = 'Todas las Personas 👥';
+                    items = appData.people;
+                    emptyMessage = 'No hay personas';
+                    emptyIcon = '👤';
+                    break;
+            }
+
+            const modal = document.createElement('div');
+            modal.className = 'modal';
+            modal.style.display = 'flex';
+            modal.innerHTML = `
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>${title}</h3>
+                        <button class="close-modal">&times;</button>
+                    </div>
+                    <div style="max-height: 400px; overflow-y: auto;">
+                        ${items.length === 0 ? `
+                            <div class="empty-state">
+                                <div class="empty-icon">${emptyIcon}</div>
+                                <p>${emptyMessage}</p>
+                            </div>
+                        ` : items.map(item => {
+                            if (type === 'tasks') {
+                                return `
+                                    <div class="task-item" style="padding: 1rem; border-bottom: 1px solid #eee;">
+                                        <input type="checkbox" class="task-checkbox" data-id="${item.id}" ${item.completed ? 'checked' : ''}>
+                                        <div class="task-text">${item.title}</div>
+                                        <div class="task-priority priority-${item.priority}">
+                                            ${item.priority === 'high' ? '🔴' : item.priority === 'medium' ? '🟡' : '🟢'} ${item.priority}
+                                        </div>
+                                        <button class="action-btn-small delete-btn" data-id="${item.id}" data-type="task" style="margin-left: 10px;">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                `;
+                            } else if (type === 'events') {
+                                return `
+                                    <div class="event-item" style="padding: 1rem; border-bottom: 1px solid #eee;">
+                                        <div class="event-time">${item.time}</div>
+                                        <div class="event-text">${item.title}</div>
+                                        <button class="action-btn-small delete-btn" data-id="${item.id}" data-type="event" style="margin-left: 10px;">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                    <div style="font-size: 0.8rem; color: #777; margin-bottom: 1rem;">
+                                        📅 ${formatDate(item.date)} ${item.description ? `• ${item.description}` : ''}
+                                    </div>
+                                `;
+                            } else if (type === 'people') {
+                                return `
+                                    <div class="person-item" style="padding: 1rem; border-bottom: 1px solid #eee;">
+                                        <div class="person-avatar">${item.emoji}</div>
+                                        <div class="person-info">
+                                            <div class="person-name">${item.name}</div>
+                                            <div class="person-relation">${item.relation}</div>
+                                        </div>
+                                        <button class="action-btn-small delete-btn" data-id="${item.id}" data-type="person" style="margin-left: 10px;">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                `;
+                            }
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+
+            document.body.appendChild(modal);
+
+            // Event listeners para el modal
+            modal.querySelector('.close-modal').addEventListener('click', () => {
+                document.body.removeChild(modal);
+            });
+
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    document.body.removeChild(modal);
+                }
+            });
+
+            // Event listeners para checkboxes de tareas
+            modal.querySelectorAll('.task-checkbox').forEach(checkbox => {
+                checkbox.addEventListener('change', function() {
+                    const taskId = parseInt(this.getAttribute('data-id'));
+                    toggleTaskCompletion(taskId);
+                    document.body.removeChild(modal);
+                    showAllItems('tasks');
+                });
+            });
+
+            // Event listeners para botones de eliminar
+            modal.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    const deleteType = this.getAttribute('data-type');
+                    let item;
+
+                    if (deleteType === 'task') {
+                        item = appData.tasks.find(t => t.id === id);
+                    } else if (deleteType === 'event') {
+                        item = appData.events.find(e => e.id === id);
+                    } else if (deleteType === 'person') {
+                        item = appData.people.find(p => p.id === id);
+                    }
+
+                    if (item) {
+                        document.body.removeChild(modal);
+                        openDeleteModal(deleteType, id, deleteType === 'task' ? item.title : item.name);
+                    }
+                });
+            });
+        }
+
+        // ========== FUNCIONALIDADES EXISTENTES ==========
+        function openTaskModal() {
+            document.getElementById('task-modal').style.display = 'flex';
+            document.getElementById('task-deadline').valueAsDate = new Date();
+        }
+
+        function openPersonModal() {
+            document.getElementById('person-modal').style.display = 'flex';
+        }
+
+        function openEventModal() {
+            document.getElementById('event-modal').style.display = 'flex';
+            document.getElementById('event-date').valueAsDate = new Date();
+            document.getElementById('event-time').value = '09:00';
+        }
+
+        function scrollToEmotions() {
+            document.querySelector('.emotion-form').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function closeAllModals() {
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.style.display = 'none';
+            });
+            itemToDelete = null;
+            deleteType = null;
+        }
+
+        function handleTaskSubmit(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+
+            const newTask = {
+                id: Date.now(),
+                title: document.getElementById('task-title').value,
+                description: document.getElementById('task-description').value,
+                priority: document.getElementById('task-priority').value,
+                deadline: document.getElementById('task-deadline').value,
+                completed: false
+            };
+
+            appData.tasks.push(newTask);
+            saveData();
+            renderAllData();
+            closeAllModals();
+            showNotification('¡Tarea agregada correctamente! ✅');
+            e.target.reset();
+        }
+
+        function handlePersonSubmit(e) {
+            e.preventDefault();
+
+            const relationEmojis = {
+                "Amigo/a": "👫",
+                "Pareja": "💑",
+                "Familiar": "👨‍👩‍👧‍👦",
+                "Compañero/a de clase": "🎓",
+                "Profesor/a": "👨‍🏫",
+                "Mentor": "🧠",
+                "Otro": "❓"
+            };
+
+            const newPerson = {
+                id: Date.now(),
+                name: document.getElementById('person-name').value,
+                relation: document.getElementById('person-relation').value,
+                emoji: relationEmojis[document.getElementById('person-relation').value] || "👤"
+            };
+
+            appData.people.push(newPerson);
+            saveData();
+            renderAllData();
+            closeAllModals();
+            showNotification('¡Persona agregada correctamente! 👥');
+            e.target.reset();
+        }
+
+        function handleEventSubmit(e) {
+            e.preventDefault();
+
+            const newEvent = {
+                id: Date.now(),
+                title: document.getElementById('event-title').value,
+                date: document.getElementById('event-date').value,
+                time: document.getElementById('event-time').value,
+                description: document.getElementById('event-description').value
+            };
+
+            appData.events.push(newEvent);
+            saveData();
+            renderAllData();
+            closeAllModals();
+            showNotification('¡Evento agregado correctamente! 📅');
+            e.target.reset();
+        }
+
+        function handleClassSubmit(e) {
+            e.preventDefault();
+
+            const newClass = {
+                id: Date.now(),
+                name: document.getElementById('class-name').value,
+                day: document.getElementById('class-day').value,
+                time: document.getElementById('class-time').value,
+                location: document.getElementById('class-location').value
+            };
+
+            appData.schedule.push(newClass);
+            saveData();
+            renderSchedule();
+            closeAllModals();
+            showNotification('¡Clase agregada correctamente! 📚');
+            e.target.reset();
+        }
+
+        function handleSubjectSubmit(e) {
+            e.preventDefault();
+
+            const newSubject = {
+                id: Date.now(),
+                name: document.getElementById('subject-name').value,
+                grade: parseFloat(document.getElementById('subject-grade').value),
+                credits: parseInt(document.getElementById('subject-credits').value)
+            };
+
+            appData.subjects.push(newSubject);
+            saveData();
+            renderSubjects();
+            closeAllModals();
+            showNotification('¡Materia agregada correctamente! 📖');
+            e.target.reset();
+        }
+
+        function handleEmotionSubmit(e) {
+            e.preventDefault();
+
+            const selectedEmotions = Array.from(document.querySelectorAll('.emotion-tag.active'))
+                .map(tag => tag.getAttribute('data-emotion'));
+
+            if (selectedEmotions.length === 0) {
+                showNotification('Por favor selecciona al menos una emoción', 'error');
+                return;
+            }
+
+            const newEmotion = {
+                id: Date.now(),
+                person: document.getElementById('person-select').value,
+                date: new Date().toISOString().split('T')[0],
+                emotions: selectedEmotions,
+                description: document.getElementById('emotion-description').value
+            };
+
+            appData.emotions.push(newEmotion);
+            saveData();
+            showNotification('¡Emoción registrada correctamente! ❤️');
+            e.target.reset();
+
+            // Limpiar selección de emociones
+            document.querySelectorAll('.emotion-tag.active').forEach(tag => {
+                tag.classList.remove('active');
+            });
+        }
+
+        function toggleTaskCompletion(taskId) {
+            const task = appData.tasks.find(t => t.id === taskId);
+            if (task) {
+                task.completed = !task.completed;
+                saveData();
+                renderAllData();
+                showNotification(task.completed ? '¡Tarea completada! 🎉' : 'Tarea marcada como pendiente');
+            }
+        }
+
+        function analyzeRelationships() {
+            const selectedPerson = document.getElementById('analysis-person').value;
+            let filteredEmotions = appData.emotions;
+
+            if (selectedPerson) {
+                filteredEmotions = appData.emotions.filter(entry => entry.person === selectedPerson);
+            }
+
+            if (filteredEmotions.length === 0) {
+                document.getElementById('analysis-text').textContent = 'No hay suficientes datos para analizar. Registra más emociones primero.';
+                document.getElementById('recommendation').style.display = 'none';
+            } else {
+                const emotionCount = {};
+                filteredEmotions.forEach(entry => {
+                    entry.emotions.forEach(emotion => {
+                        emotionCount[emotion] = (emotionCount[emotion] || 0) + 1;
+                    });
+                });
+
+                const sortedEmotions = Object.entries(emotionCount)
+                    .sort((a, b) => b[1] - a[1])
+                    .slice(0, 3);
+
+                let analysis = selectedPerson ? 
+                    `En tu relación con ${selectedPerson}, las emociones más frecuentes son: ` :
+                    `En general, tus emociones más frecuentes son: `;
+
+                analysis += sortedEmotions.map(entry => `${entry[0]} (${entry[1]} veces)`).join(', ');
+
+                // Calcular ratio positivo/negativo
+                const positiveEmotions = ['Alegría', 'Confianza', 'Amor', 'Sorpresa'];
+                const negativeEmotions = ['Tristeza', 'Enojo', 'Miedo', 'Frustración'];
+
+                let positiveCount = 0;
+                let negativeCount = 0;
+
+                Object.entries(emotionCount).forEach(([emotion, count]) => {
+                    if (positiveEmotions.includes(emotion)) {
+                        positiveCount += count;
+                    } else if (negativeEmotions.includes(emotion)) {
+                        negativeCount += count;
+                    }
+                });
+
+                const total = positiveCount + negativeCount;
+                const positiveRatio = total > 0 ? (positiveCount / total) * 100 : 0;
+
+                analysis += `. \n\nEl ${positiveRatio.toFixed(1)}% de tus emociones son positivas.`;
+
+                document.getElementById('analysis-text').textContent = analysis;
+
+                // Generar recomendación
+                let recommendationMsg = '';
+                if (positiveRatio >= 70) {
+                    recommendationMsg = '¡Excelente! 🎉 Tu relación parece muy saludable. Sigue cultivando estos momentos positivos.';
+                } else if (positiveRatio >= 40) {
+                    recommendationMsg = 'Tu relación tiene aspectos positivos y áreas de mejora. 💭 Considera hablar abiertamente sobre lo que te molesta.';
+                } else {
+                    recommendationMsg = 'Parece que hay desafíos en esta relación. 🤔 Podría ser útil buscar apoyo o tener una conversación honesta sobre tus sentimientos.';
+                }
+
+                document.getElementById('recommendation-text').textContent = recommendationMsg;
+                document.getElementById('recommendation').style.display = 'block';
+            }
+
+            document.getElementById('analysis-result').style.display = 'block';
+        }
+
+        // ========== UTILIDADES ==========
+        function updateDateTime() {
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const dateString = now.toLocaleDateString('es-ES', options);
+            
+            // Calcular días restantes del año
+            const endOfYear = new Date(now.getFullYear(), 11, 31);
+            const timeDiff = endOfYear.getTime() - now.getTime();
+            const daysRemaining = Math.ceil(timeDiff / (1000 * 3600 * 24));
+            
+            document.getElementById('current-date').textContent = `${dateString} • ${daysRemaining} días para fin de año 🎊`;
+        }
+
+        function updateWelcomeMessage() {
+            const hour = new Date().getHours();
+            let message = '';
+            let motivation = '';
+
+            if (hour < 12) {
+                message = 'Buenos días, es un gran día para aprender';
+                motivation = '¡Comienza el día con energía! El éxito está en cada pequeño paso.';
+            } else if (hour < 18) {
+                message = 'Buenas tardes, sigue adelante con tus metas';
+                motivation = 'Estás a mitad del camino. ¡Mantén el ritmo y alcanza tus objetivos!';
+            } else {
+                message = 'Buenas noches, descansa y recarga energías';
+                motivation = 'Reflexiona sobre lo logrado hoy. Mañana será aún mejor.';
+            }
+
+            const welcomeEl = document.getElementById('welcome-message');
+            const motivationEl = document.getElementById('motivation-message');
+            
+            if (welcomeEl) welcomeEl.textContent = message;
+            if (motivationEl) motivationEl.textContent = motivation;
+
+            // Actualizar quick stats
+            updateQuickStats();
+        }
+
+        function updateQuickStats() {
+            const today = new Date().toISOString().split('T')[0];
+            const todayTasks = appData.tasks.filter(t => !t.completed && t.deadline === today).length;
+            const todayEvents = appData.events.filter(e => e.date === today).length;
+            const completedTasks = appData.tasks.filter(t => t.completed).length;
+            const totalTasks = appData.tasks.length;
+            const progressPercent = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
+
+            const quickTasksEl = document.getElementById('quick-tasks-stat');
+            const quickEventsEl = document.getElementById('quick-events-stat');
+            const quickProgressEl = document.getElementById('quick-progress-stat');
+
+            if (quickTasksEl) quickTasksEl.textContent = todayTasks;
+            if (quickEventsEl) quickEventsEl.textContent = todayEvents;
+            if (quickProgressEl) quickProgressEl.textContent = progressPercent + '%';
+        }
+
+        function updateStats() {
+            const completedTasks = appData.tasks.filter(task => task.completed).length;
+            const totalTasks = appData.tasks.length;
+            const progressPercentage = totalTasks > 0 ? (completedTasks / totalTasks) * 100 : 0;
+
+            const taskCountEl = document.getElementById('task-count');
+            const emotionCountEl = document.getElementById('emotion-count');
+            const progressFillEl = document.getElementById('progress-fill');
+
+            if (taskCountEl) taskCountEl.textContent = `${completedTasks}/${totalTasks}`;
+            if (emotionCountEl) emotionCountEl.textContent = appData.emotions.length;
+            if (progressFillEl) progressFillEl.style.width = `${progressPercentage}%`;
+        }
+
+        function populatePersonSelects() {
+            const personSelect = document.getElementById('person-select');
+            const analysisSelect = document.getElementById('analysis-person');
+
+            // Limpiar opciones excepto la primera
+            while (personSelect.children.length > 1) personSelect.removeChild(personSelect.lastChild);
+            while (analysisSelect.children.length > 1) analysisSelect.removeChild(analysisSelect.lastChild);
+
+            // Agregar personas
+            appData.people.forEach(person => {
+                const option1 = document.createElement('option');
+                option1.value = person.name;
+                option1.textContent = person.name;
+                personSelect.appendChild(option1);
+
+                const option2 = document.createElement('option');
+                option2.value = person.name;
+                option2.textContent = person.name;
+                analysisSelect.appendChild(option2);
+            });
+        }
+
+        function formatDate(dateString) {
+            const options = { day: 'numeric', month: 'short' };
+            return new Date(dateString).toLocaleDateString('es-ES', options);
+        }
+
+        function saveData() {
+            localStorage.setItem('upmhAppData', JSON.stringify(appData));
+        }
+
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.style.background = type === 'error' ? 'var(--danger-color)' : 'var(--success-color)';
+            notification.style.display = 'block';
+
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+
+        // ========== NAVEGACIÓN ENTRE PÁGINAS ==========
+        function navigateToPage(pageName) {
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.style.display = 'none';
+            });
+
+            const pageElement = document.getElementById('page-' + pageName);
+            if (pageElement) {
+                pageElement.style.display = 'block';
+            }
+
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            document.querySelector(`.nav-item[data-page="${pageName}"]`)?.classList.add('active');
+
+            if (pageName === 'bienestar') {
+                populatePersonSelectsBienestar();
+                setupEmotionsFilters();
+                renderEmotionsHistoryBienestar();
+            }
+
+            if (pageName === 'horario') {
+                renderSchedule();
+                updateScheduleStats();
+            }
+
+            if (pageName === 'progreso') {
+                renderSubjects();
+                updateProgressStats();
+            }
+        }
+
+        function openClassModal() {
+            document.getElementById('class-modal').style.display = 'flex';
+            document.getElementById('class-time').value = '08:00';
+        }
+
+        function openSubjectModal() {
+            document.getElementById('subject-modal').style.display = 'flex';
+        }
+
+        // Los event listeners se agregan en setupEventListeners()
+
+        function updateScheduleStats() {
+            const totalClasses = appData.schedule.length;
+            const totalClassesEl = document.getElementById('total-classes');
+            if (totalClassesEl) {
+                totalClassesEl.textContent = totalClasses;
+            }
+            
+            const daysMap = {
+                0: 'Domingo',
+                1: 'Lunes',
+                2: 'Martes',
+                3: 'Miércoles',
+                4: 'Jueves',
+                5: 'Viernes',
+                6: 'Sábado'
+            };
+            
+            const today = new Date().getDay();
+            const todayName = daysMap[today];
+            const classesToday = appData.schedule.filter(c => c.day === todayName).length;
+            
+            const classesTodayEl = document.getElementById('classes-today');
+            if (classesTodayEl) {
+                classesTodayEl.textContent = classesToday;
+            }
+
+            // Calcular próxima clase
+            const now = new Date();
+            const currentTime = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+            const todayClasses = appData.schedule.filter(c => c.day === todayName && c.time > currentTime);
+            
+            const nextClassEl = document.getElementById('next-class-time');
+            if (nextClassEl) {
+                if (todayClasses.length > 0) {
+                    todayClasses.sort((a, b) => a.time.localeCompare(b.time));
+                    nextClassEl.textContent = todayClasses[0].time;
+                } else {
+                    nextClassEl.textContent = '--:--';
+                }
+            }
+
+            // Calcular progreso semanal
+            const totalWeekClasses = appData.schedule.length;
+            const completedClasses = appData.schedule.filter(c => {
+                const dayIndex = Object.keys(daysMap).find(key => daysMap[key] === c.day);
+                return dayIndex < today || (dayIndex == today && c.time < currentTime);
+            }).length;
+            
+            const weekProgressEl = document.getElementById('week-progress');
+            if (weekProgressEl) {
+                const percentage = totalWeekClasses > 0 ? Math.round((completedClasses / totalWeekClasses) * 100) : 0;
+                weekProgressEl.textContent = percentage + '%';
+            }
+        }
+
+        function updateProgressStats() {
+            // Calcular promedio general
+            let totalGrade = 0;
+            let totalCredits = 0;
+            
+            appData.subjects.forEach(subject => {
+                totalGrade += subject.grade * subject.credits;
+                totalCredits += subject.credits;
+            });
+            
+            const average = totalCredits > 0 ? (totalGrade / totalCredits) : 0;
+            
+            const averageEl = document.getElementById('overall-average');
+            const progressEl = document.getElementById('overall-progress');
+            const messageEl = document.getElementById('performance-message');
+            
+            if (averageEl) {
+                averageEl.textContent = average.toFixed(1);
+            }
+            
+            if (progressEl) {
+                progressEl.style.width = ((average / 10) * 100) + '%';
+            }
+            
+            if (messageEl) {
+                if (average >= 9) {
+                    messageEl.textContent = '¡Excelente rendimiento académico! 🌟';
+                } else if (average >= 8) {
+                    messageEl.textContent = 'Buen rendimiento académico 👍';
+                } else if (average >= 7) {
+                    messageEl.textContent = 'Rendimiento regular, ¡puedes mejorar! 💪';
+                } else if (average >= 6) {
+                    messageEl.textContent = 'Necesitas esforzarte más 📚';
+                } else {
+                    messageEl.textContent = 'Situación crítica, busca apoyo 🆘';
+                }
+            }
+
+            // Actualizar estadísticas del semestre
+            const completedTasks = appData.tasks.filter(t => t.completed).length;
+            const totalTasks = appData.tasks.length;
+            
+            const completedTasksEl = document.getElementById('completed-tasks-stat');
+            if (completedTasksEl) {
+                completedTasksEl.textContent = `${completedTasks}/${totalTasks}`;
+            }
+
+            const totalSubjectsEl = document.getElementById('total-subjects-stat');
+            if (totalSubjectsEl) {
+                totalSubjectsEl.textContent = appData.subjects.length;
+            }
+
+            const approvedSubjects = appData.subjects.filter(s => s.grade >= 6).length;
+            const approvedSubjectsEl = document.getElementById('approved-subjects');
+            if (approvedSubjectsEl) {
+                approvedSubjectsEl.textContent = approvedSubjects;
+            }
+
+            // Calcular horas de estudio (estimado: 2h por crédito por semana)
+            const studyHours = totalCredits * 2;
+            const studyHoursEl = document.getElementById('study-hours');
+            if (studyHoursEl) {
+                studyHoursEl.textContent = studyHours + 'h';
+            }
+        }
+
+        // ========== MODAL DE NOTIFICACIONES ==========
+        function showNotificationsModal() {
+            const modal = document.createElement('div');
+            modal.className = 'modal';
+            modal.style.display = 'flex';
+            
+            const notificationsHTML = `
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Notificaciones 🔔</h3>
+                        <button class="close-modal">&times;</button>
+                    </div>
+                    <div style="max-height: 400px; overflow-y: auto;">
+                        ${appData.tasks.filter(t => !t.completed && t.deadline).slice(0, 3).map(task => `
+                            <div style="padding: 1rem; border-bottom: 1px solid #eee;">
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <div style="background: var(--gradient); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem;">
+                                        📝
+                                    </div>
+                                    <div style="flex: 1;">
+                                        <div style="font-weight: 600;">${task.title}</div>
+                                        <div style="font-size: 0.8rem; color: #777;">Vence: ${formatDate(task.deadline)}</div>
+                                    </div>
+                                    <div class="task-priority priority-${task.priority}">
+                                        ${task.priority === 'high' ? '🔴' : task.priority === 'medium' ? '🟡' : '🟢'}
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                        ${appData.events.slice(0, 2).map(event => `
+                            <div style="padding: 1rem; border-bottom: 1px solid #eee;">
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <div style="background: var(--gradient); width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem;">
+                                        📅
+                                    </div>
+                                    <div style="flex: 1;">
+                                        <div style="font-weight: 600;">${event.title}</div>
+                                        <div style="font-size: 0.8rem; color: #777;">${formatDate(event.date)} - ${event.time}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                        ${(appData.tasks.filter(t => !t.completed && t.deadline).length === 0 && appData.events.length === 0) ? `
+                            <div class="empty-state">
+                                <div class="empty-icon">🔕</div>
+                                <p>No tienes notificaciones</p>
+                            </div>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+            
+            modal.innerHTML = notificationsHTML;
+            document.body.appendChild(modal);
+            
+            modal.querySelector('.close-modal').addEventListener('click', () => {
+                document.body.removeChild(modal);
+            });
+            
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    document.body.removeChild(modal);
+                }
+            });
+        }
+
+        // ========== MODAL DE AJUSTES ==========
+        function showSettingsModal() {
+            const modal = document.createElement('div');
+            modal.className = 'modal';
+            modal.style.display = 'flex';
+            
+            const currentInstitution = localStorage.getItem('institutionName') || 'UPMH';
+            
+            const settingsHTML = `
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Ajustes ⚙️</h3>
+                        <button class="close-modal">&times;</button>
+                    </div>
+                    <div>
+                        <div style="padding: 1rem; border-bottom: 1px solid #eee;">
+                            <div style="margin-bottom: 0.5rem;">
+                                <div style="font-weight: 600; margin-bottom: 0.5rem;">Nombre de la Institución 🏫</div>
+                                <div style="font-size: 0.8rem; color: #777; margin-bottom: 0.8rem;">Personaliza el nombre de tu escuela o universidad</div>
+                                <input type="text" id="institution-name-input" class="form-control" placeholder="Ej: Mi Universidad" value="${currentInstitution}" maxlength="30">
+                                <button class="btn btn-primary" id="save-institution-btn" style="width: 100%; margin-top: 0.5rem;">
+                                    Guardar 💾
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div style="padding: 1rem; border-bottom: 1px solid #eee;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                                <div>
+                                    <div style="font-weight: 600;">Notificaciones</div>
+                                    <div style="font-size: 0.8rem; color: #777;">Recibe alertas de tareas y eventos</div>
+                                </div>
+                                <input type="checkbox" checked style="width: 20px; height: 20px; accent-color: var(--primary-color);">
+                            </div>
+                        </div>
+                        
+                        <div style="padding: 1rem; border-bottom: 1px solid #eee;">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                                <div>
+                                    <div style="font-weight: 600;">Modo Oscuro</div>
+                                    <div style="font-size: 0.8rem; color: #777;">Cambia el tema de la aplicación</div>
+                                </div>
+                                <input type="checkbox" id="dark-mode-toggle" style="width: 20px; height: 20px; accent-color: var(--primary-color);">
+                            </div>
+                        </div>
+                        
+                        <div style="padding: 1rem; border-bottom: 1px solid #eee;">
+                            <div style="font-weight: 600; margin-bottom: 0.5rem;">Datos de la Aplicación</div>
+                            <button class="btn btn-danger" id="clear-data-btn" style="width: 100%; margin-top: 0.5rem;">
+                                Borrar todos los datos 🗑️
+                            </button>
+                        </div>
+                        
+                        <div style="padding: 1rem;">
+                            <div style="text-align: center; color: #777; font-size: 0.9rem;">
+                                <p style="margin: 0.5rem 0;">Mi Vida Estudiantil v1.0</p>
+                                <p style="margin: 0.5rem 0;">© 2025</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            modal.innerHTML = settingsHTML;
+            document.body.appendChild(modal);
+            
+            modal.querySelector('.close-modal').addEventListener('click', () => {
+                document.body.removeChild(modal);
+            });
+            
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    document.body.removeChild(modal);
+                }
+            });
+            
+            const darkModeToggle = modal.querySelector('#dark-mode-toggle');
+            const isDarkMode = localStorage.getItem('darkMode') === 'true';
+            darkModeToggle.checked = isDarkMode;
+            
+            darkModeToggle.addEventListener('change', function() {
+                toggleDarkMode(this.checked);
+                showNotification(this.checked ? 'Modo oscuro activado 🌙' : 'Modo claro activado ☀️', 'success');
+            });
+            
+            const clearDataBtn = modal.querySelector('#clear-data-btn');
+            clearDataBtn.addEventListener('click', () => {
+                if (confirm('¿Estás seguro de que quieres borrar todos los datos? Esta acción no se puede deshacer.')) {
+                    localStorage.removeItem('upmhAppData');
+                    showNotification('Datos eliminados. Recargando... 🔄', 'success');
+                    setTimeout(() => {
+                        location.reload();
+                    }, 1500);
+                }
+            });
+            
+            const saveInstitutionBtn = modal.querySelector('#save-institution-btn');
+            const institutionInput = modal.querySelector('#institution-name-input');
+            
+            saveInstitutionBtn.addEventListener('click', () => {
+                const newName = institutionInput.value.trim();
+                if (newName && newName.length > 0) {
+                    localStorage.setItem('institutionName', newName);
+                    updateInstitutionName(newName);
+                    showNotification('Nombre actualizado correctamente ✅', 'success');
+                    document.body.removeChild(modal);
+                } else {
+                    showNotification('Por favor ingresa un nombre válido', 'error');
+                }
+            });
+        }
+        
+        // ========== MODAL DE GESTIÓN DE CLASES ==========
+        function showManageClassesModal() {
+            const modal = document.createElement('div');
+            modal.className = 'modal';
+            modal.style.display = 'flex';
+            
+            const classesHTML = `
+                <div class="modal-content" style="max-width: 600px;">
+                    <div class="modal-header">
+                        <h3>Gestionar Clases 🗑️</h3>
+                        <button class="close-modal">&times;</button>
+                    </div>
+                    <div style="max-height: 500px; overflow-y: auto;">
+                        ${appData.schedule.length === 0 ? `
+                            <div class="empty-state">
+                                <div class="empty-icon">📅</div>
+                                <p>No tienes clases registradas</p>
+                            </div>
+                        ` : appData.schedule.map(cls => `
+                            <div style="padding: 1rem; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+                                <div style="flex: 1;">
+                                    <div style="font-weight: 600; font-size: 1rem; color: var(--text-primary);">${cls.name}</div>
+                                    <div style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.3rem;">
+                                        📅 ${cls.day} • 🕐 ${cls.time} • 📍 ${cls.location}
+                                    </div>
+                                </div>
+                                <button class="btn btn-danger manage-delete-class-btn" data-id="${cls.id}" data-name="${cls.name}" style="padding: 10px 16px; font-size: 0.9rem;">
+                                    🗑️ Borrar
+                                </button>
+                            </div>
+                        `).join('')}
+                    </div>
+                    ${appData.schedule.length > 0 ? `
+                        <div style="padding: 1rem; border-top: 2px solid var(--border-color); background: var(--bg-secondary);">
+                            <button class="btn btn-danger" id="delete-all-classes-btn" style="width: 100%;">
+                                🗑️ Borrar Todas las Clases
+                            </button>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+            
+            modal.innerHTML = classesHTML;
+            document.body.appendChild(modal);
+            
+            modal.querySelector('.close-modal').addEventListener('click', () => {
+                document.body.removeChild(modal);
+            });
+            
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    document.body.removeChild(modal);
+                }
+            });
+            
+            // Event listeners para botones de borrar individual
+            modal.querySelectorAll('.manage-delete-class-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    const name = this.getAttribute('data-name');
+                    
+                    if (confirm(`¿Estás seguro de que quieres borrar la clase "${name}"?`)) {
+                        appData.schedule = appData.schedule.filter(cls => cls.id !== id);
+                        saveData();
+                        renderSchedule();
+                        updateScheduleStats();
+                        document.body.removeChild(modal);
+                        showNotification('Clase eliminada correctamente 🗑️', 'success');
+                    }
+                });
+            });
+            
+            // Event listener para borrar todas
+            const deleteAllBtn = modal.querySelector('#delete-all-classes-btn');
+            if (deleteAllBtn) {
+                deleteAllBtn.addEventListener('click', function() {
+                    if (confirm(`¿Estás seguro de que quieres borrar TODAS las ${appData.schedule.length} clases? Esta acción no se puede deshacer.`)) {
+                        appData.schedule = [];
+                        saveData();
+                        renderSchedule();
+                        updateScheduleStats();
+                        document.body.removeChild(modal);
+                        showNotification('Todas las clases han sido eliminadas 🗑️', 'success');
+                    }
+                });
+            }
+        }
+
+        // ========== MODAL DE GESTIÓN DE MATERIAS ==========
+        function showManageSubjectsModal() {
+            const modal = document.createElement('div');
+            modal.className = 'modal';
+            modal.style.display = 'flex';
+            
+            const subjectsHTML = `
+                <div class="modal-content" style="max-width: 600px;">
+                    <div class="modal-header">
+                        <h3>Gestionar Materias 🗑️</h3>
+                        <button class="close-modal">&times;</button>
+                    </div>
+                    <div style="max-height: 500px; overflow-y: auto;">
+                        ${appData.subjects.length === 0 ? `
+                            <div class="empty-state">
+                                <div class="empty-icon">📚</div>
+                                <p>No tienes materias registradas</p>
+                            </div>
+                        ` : appData.subjects.map(subject => `
+                            <div style="padding: 1rem; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+                                <div style="flex: 1;">
+                                    <div style="font-weight: 600; font-size: 1rem; color: var(--text-primary);">${subject.name}</div>
+                                    <div style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 0.3rem;">
+                                        Calificación: <strong style="color: var(--primary-color);">${subject.grade.toFixed(1)}</strong> • 
+                                        Créditos: <strong>${subject.credits}</strong>
+                                    </div>
+                                </div>
+                                <button class="btn btn-danger manage-delete-subject-btn" data-id="${subject.id}" data-name="${subject.name}" style="padding: 10px 16px; font-size: 0.9rem;">
+                                    🗑️ Borrar
+                                </button>
+                            </div>
+                        `).join('')}
+                    </div>
+                    ${appData.subjects.length > 0 ? `
+                        <div style="padding: 1rem; border-top: 2px solid var(--border-color); background: var(--bg-secondary);">
+                            <button class="btn btn-danger" id="delete-all-subjects-btn" style="width: 100%;">
+                                🗑️ Borrar Todas las Materias
+                            </button>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+            
+            modal.innerHTML = subjectsHTML;
+            document.body.appendChild(modal);
+            
+            modal.querySelector('.close-modal').addEventListener('click', () => {
+                document.body.removeChild(modal);
+            });
+            
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    document.body.removeChild(modal);
+                }
+            });
+            
+            // Event listeners para botones de borrar individual
+            modal.querySelectorAll('.manage-delete-subject-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    const name = this.getAttribute('data-name');
+                    
+                    if (confirm(`¿Estás seguro de que quieres borrar la materia "${name}"?`)) {
+                        appData.subjects = appData.subjects.filter(subject => subject.id !== id);
+                        saveData();
+                        renderSubjects();
+                        updateProgressStats();
+                        document.body.removeChild(modal);
+                        showNotification('Materia eliminada correctamente 🗑️', 'success');
+                    }
+                });
+            });
+            
+            // Event listener para borrar todas
+            const deleteAllBtn = modal.querySelector('#delete-all-subjects-btn');
+            if (deleteAllBtn) {
+                deleteAllBtn.addEventListener('click', function() {
+                    if (confirm(`¿Estás seguro de que quieres borrar TODAS las ${appData.subjects.length} materias? Esta acción no se puede deshacer.`)) {
+                        appData.subjects = [];
+                        saveData();
+                        renderSubjects();
+                        updateProgressStats();
+                        document.body.removeChild(modal);
+                        showNotification('Todas las materias han sido eliminadas 🗑️', 'success');
+                    }
+                });
+            }
+        }
+
+        // ========== ACTUALIZAR NOMBRE DE INSTITUCIÓN ==========
+        function updateInstitutionName(name) {
+            const appTitle = document.querySelector('.app-title');
+            if (appTitle) {
+                appTitle.textContent = `Mi Vida ${name}`;
+            }
+            const mobileHeader = document.querySelector('.mobile-header');
+            if (mobileHeader) {
+                mobileHeader.style.background = 'var(--gradient)';
+            }
+        }
+        
+        // Cargar nombre de institución al iniciar
+        function loadInstitutionName() {
+            const savedName = localStorage.getItem('institutionName');
+            if (savedName) {
+                updateInstitutionName(savedName);
+            }
+        }
+
+        // ========== FUNCIONES PARA BIENESTAR ==========
+        let currentView = 'timeline'; // 'timeline' o 'grouped'
+        let emotionsFilters = {
+            search: '',
+            person: '',
+            sort: 'date-desc'
+        };
+
+        function populatePersonSelectsBienestar() {
+            const select = document.getElementById('person-select-bienestar');
+            const filterSelect = document.getElementById('filter-person');
+            if (!select) return;
+            
+            select.innerHTML = '<option value="">Selecciona una persona</option>';
+            if (filterSelect) {
+                filterSelect.innerHTML = '<option value="">Todas las personas</option>';
+            }
+            
+            appData.people.forEach(person => {
+                const option1 = document.createElement('option');
+                option1.value = person.name;
+                option1.textContent = `${person.emoji} ${person.name}`;
+                select.appendChild(option1);
+                
+                if (filterSelect) {
+                    const option2 = document.createElement('option');
+                    option2.value = person.name;
+                    option2.textContent = `${person.emoji} ${person.name}`;
+                    filterSelect.appendChild(option2);
+                }
+            });
+        }
+
+        function getFilteredAndSortedEmotions() {
+            let filtered = [...appData.emotions];
+            
+            // Filtrar por búsqueda
+            if (emotionsFilters.search) {
+                const search = emotionsFilters.search.toLowerCase();
+                filtered = filtered.filter(emotion => 
+                    emotion.person.toLowerCase().includes(search) ||
+                    emotion.description.toLowerCase().includes(search) ||
+                    emotion.emotions.some(e => e.toLowerCase().includes(search))
+                );
+            }
+            
+            // Filtrar por persona
+            if (emotionsFilters.person) {
+                filtered = filtered.filter(emotion => emotion.person === emotionsFilters.person);
+            }
+            
+            // Ordenar
+            if (emotionsFilters.sort === 'date-desc') {
+                filtered.sort((a, b) => new Date(b.date) - new Date(a.date));
+            } else if (emotionsFilters.sort === 'date-asc') {
+                filtered.sort((a, b) => new Date(a.date) - new Date(b.date));
+            } else if (emotionsFilters.sort === 'person') {
+                filtered.sort((a, b) => a.person.localeCompare(b.person));
+            }
+            
+            return filtered;
+        }
+
+        function renderEmotionsTimelineView() {
+            const container = document.getElementById('emotions-timeline-view');
+            if (!container) return;
+            
+            const filteredEmotions = getFilteredAndSortedEmotions();
+            
+            if (filteredEmotions.length === 0) {
+                container.innerHTML = `
+                    <div class="card">
+                        <div class="empty-state">
+                            <div class="empty-icon">💭</div>
+                            <p>${appData.emotions.length === 0 ? 'No has registrado emociones aún' : 'No se encontraron emociones con estos filtros'}</p>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = filteredEmotions.map(emotion => {
+                const person = appData.people.find(p => p.name === emotion.person);
+                const emoji = person ? person.emoji : '👤';
+                
+                return `
+                    <div class="card" style="margin-bottom: 1rem; position: relative; transition: var(--transition);">
+                        <div class="card-actions">
+                            <button class="action-btn-small delete-btn" data-id="${emotion.id}" data-type="emotion">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 1rem;">
+                            <div style="font-size: 2rem;">${emoji}</div>
+                            <div style="flex: 1;">
+                                <div style="font-weight: 700; font-size: 1rem; color: var(--text-primary);">${emotion.person}</div>
+                                <div style="font-size: 0.8rem; color: var(--text-secondary);">
+                                    📅 ${formatDate(emotion.date)}
+                                </div>
+                            </div>
+                        </div>
+                        <div style="margin: 0.8rem 0; display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                            ${emotion.emotions.map(e => {
+                                const emotionEmojis = {
+                                    'Alegría': '😊',
+                                    'Tristeza': '😢',
+                                    'Enojo': '😠',
+                                    'Amor': '❤️',
+                                    'Frustración': '😤',
+                                    'Confianza': '🤝',
+                                    'Miedo': '😨',
+                                    'Sorpresa': '😲'
+                                };
+                                return `<span class="emotion-tag active" style="pointer-events: none;">
+                                    <span class="emoji">${emotionEmojis[e] || '💭'}</span> ${e}
+                                </span>`;
+                            }).join('')}
+                        </div>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0; line-height: 1.5; padding: 0.8rem; background: var(--bg-primary); border-radius: 12px;">
+                            "${emotion.description}"
+                        </p>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderEmotionsGroupedView() {
+            const container = document.getElementById('emotions-grouped-view');
+            if (!container) return;
+            
+            const filteredEmotions = getFilteredAndSortedEmotions();
+            
+            if (filteredEmotions.length === 0) {
+                container.innerHTML = `
+                    <div class="card">
+                        <div class="empty-state">
+                            <div class="empty-icon">💭</div>
+                            <p>${appData.emotions.length === 0 ? 'No has registrado emociones aún' : 'No se encontraron emociones con estos filtros'}</p>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Agrupar por persona
+            const groupedByPerson = {};
+            filteredEmotions.forEach(emotion => {
+                if (!groupedByPerson[emotion.person]) {
+                    groupedByPerson[emotion.person] = [];
+                }
+                groupedByPerson[emotion.person].push(emotion);
+            });
+            
+            container.innerHTML = Object.keys(groupedByPerson).sort().map(personName => {
+                const emotions = groupedByPerson[personName];
+                const person = appData.people.find(p => p.name === personName);
+                const emoji = person ? person.emoji : '👤';
+                const relation = person ? person.relation : 'Desconocido';
+                
+                // Contar emociones totales
+                const emotionCounts = {};
+                emotions.forEach(emotion => {
+                    emotion.emotions.forEach(e => {
+                        emotionCounts[e] = (emotionCounts[e] || 0) + 1;
+                    });
+                });
+                
+                const topEmotions = Object.entries(emotionCounts)
+                    .sort((a, b) => b[1] - a[1])
+                    .slice(0, 3);
+                
+                return `
+                    <div class="card" style="margin-bottom: 1.5rem;">
+                        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 2px solid var(--border-color);">
+                            <div style="font-size: 2.5rem;">${emoji}</div>
+                            <div style="flex: 1;">
+                                <div style="font-weight: 700; font-size: 1.2rem; color: var(--text-primary);">${personName}</div>
+                                <div style="font-size: 0.85rem; color: var(--text-secondary);">${relation}</div>
+                                <div style="font-size: 0.8rem; color: var(--primary-color); margin-top: 0.3rem;">
+                                    ${emotions.length} ${emotions.length === 1 ? 'registro' : 'registros'}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        ${topEmotions.length > 0 ? `
+                            <div style="margin-bottom: 1rem;">
+                                <div style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 0.5rem;">
+                                    Emociones más frecuentes:
+                                </div>
+                                <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                                    ${topEmotions.map(([emotion, count]) => {
+                                        const emotionEmojis = {
+                                            'Alegría': '😊',
+                                            'Tristeza': '😢',
+                                            'Enojo': '😠',
+                                            'Amor': '❤️',
+                                            'Frustración': '😤',
+                                            'Confianza': '🤝'
+                                        };
+                                        return `<span class="emotion-tag active" style="pointer-events: none;">
+                                            <span class="emoji">${emotionEmojis[emotion] || '💭'}</span> ${emotion} (${count})
+                                        </span>`;
+                                    }).join('')}
+                                </div>
+                            </div>
+                        ` : ''}
+                        
+                        <div style="margin-top: 1rem;">
+                            <button class="btn toggle-person-emotions-btn" data-person="${personName}" style="width: 100%; background: var(--bg-primary); color: var(--text-primary); border: 1px solid var(--border-color); padding: 0.8rem;">
+                                <i class="fas fa-chevron-down"></i> Ver todos los registros
+                            </button>
+                            <div id="person-emotions-${personName.replace(/\s+/g, '-')}" style="display: none; margin-top: 1rem;">
+                                ${emotions.map(emotion => `
+                                    <div style="padding: 1rem; margin-top: 0.8rem; background: var(--bg-primary); border-radius: 12px; border: 1px solid var(--border-color); position: relative;">
+                                        <div class="card-actions" style="top: 0.5rem; right: 0.5rem;">
+                                            <button class="action-btn-small delete-btn" data-id="${emotion.id}" data-type="emotion">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                        <div style="font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 0.5rem;">
+                                            📅 ${formatDate(emotion.date)}
+                                        </div>
+                                        <div style="margin: 0.5rem 0; display: flex; flex-wrap: wrap; gap: 0.4rem;">
+                                            ${emotion.emotions.map(e => {
+                                                const emotionEmojis = {
+                                                    'Alegría': '😊',
+                                                    'Tristeza': '😢',
+                                                    'Enojo': '😠',
+                                                    'Amor': '❤️',
+                                                    'Frustración': '😤',
+                                                    'Confianza': '🤝'
+                                                };
+                                                return `<span class="emotion-tag active" style="pointer-events: none; font-size: 0.75rem; padding: 0.4rem 0.6rem;">
+                                                    ${emotionEmojis[e] || '💭'} ${e}
+                                                </span>`;
+                                            }).join('')}
+                                        </div>
+                                        <p style="color: var(--text-secondary); font-size: 0.85rem; margin: 0.5rem 0 0 0; font-style: italic;">
+                                            "${emotion.description}"
+                                        </p>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function togglePersonEmotions(personName) {
+            const containerId = 'person-emotions-' + personName.replace(/\s+/g, '-');
+            const container = document.getElementById(containerId);
+            const button = container.previousElementSibling;
+            
+            if (container.style.display === 'none') {
+                container.style.display = 'block';
+                button.innerHTML = '<i class="fas fa-chevron-up"></i> Ocultar registros';
+            } else {
+                container.style.display = 'none';
+                button.innerHTML = '<i class="fas fa-chevron-down"></i> Ver todos los registros';
+            }
+        }
+
+        function renderEmotionsHistoryBienestar() {
+            if (currentView === 'timeline') {
+                renderEmotionsTimelineView();
+            } else {
+                renderEmotionsGroupedView();
+            }
+        }
+
+        function setupEmotionsFilters() {
+            const searchInput = document.getElementById('emotions-search');
+            const filterPerson = document.getElementById('filter-person');
+            const sortSelect = document.getElementById('sort-emotions');
+            const toggleViewBtn = document.getElementById('toggle-view-btn');
+            
+            if (searchInput) {
+                searchInput.addEventListener('input', function() {
+                    emotionsFilters.search = this.value;
+                    renderEmotionsHistoryBienestar();
+                });
+            }
+            
+            if (filterPerson) {
+                filterPerson.addEventListener('change', function() {
+                    emotionsFilters.person = this.value;
+                    renderEmotionsHistoryBienestar();
+                });
+            }
+            
+            if (sortSelect) {
+                sortSelect.addEventListener('change', function() {
+                    emotionsFilters.sort = this.value;
+                    renderEmotionsHistoryBienestar();
+                });
+            }
+            
+            if (toggleViewBtn) {
+                toggleViewBtn.addEventListener('click', function() {
+                    const timelineView = document.getElementById('emotions-timeline-view');
+                    const groupedView = document.getElementById('emotions-grouped-view');
+                    
+                    if (currentView === 'timeline') {
+                        currentView = 'grouped';
+                        timelineView.style.display = 'none';
+                        groupedView.style.display = 'block';
+                        this.innerHTML = '<i class="fas fa-stream"></i> Cronológico';
+                        renderEmotionsGroupedView();
+                    } else {
+                        currentView = 'timeline';
+                        timelineView.style.display = 'block';
+                        groupedView.style.display = 'none';
+                        this.innerHTML = '<i class="fas fa-th-list"></i> Por Persona';
+                        renderEmotionsTimelineView();
+                    }
+                });
+            }
+        }
+
+        // ========== EVENT LISTENERS ADICIONALES ==========
+        // Emoción tags (página inicio)
+        document.querySelectorAll('#page-inicio .emotion-tag').forEach(tag => {
+            tag.addEventListener('click', function() {
+                this.classList.toggle('active');
+            });
+        });
+
+        // Emoción tags (página bienestar)
+        document.querySelectorAll('#page-bienestar .emotion-tag').forEach(tag => {
+            tag.addEventListener('click', function() {
+                this.classList.toggle('active');
+            });
+        });
+
+        // Formulario de emociones en página bienestar
+        const emotionFormBienestar = document.getElementById('emotion-form-bienestar');
+        if (emotionFormBienestar) {
+            emotionFormBienestar.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                const selectedEmotions = Array.from(document.querySelectorAll('#page-bienestar .emotion-tag.active'))
+                    .map(tag => tag.getAttribute('data-emotion'));
+
+                if (selectedEmotions.length === 0) {
+                    showNotification('Por favor selecciona al menos una emoción', 'error');
+                    return;
+                }
+
+                const personSelect = document.getElementById('person-select-bienestar');
+                if (!personSelect.value) {
+                    showNotification('Por favor selecciona una persona', 'error');
+                    return;
+                }
+
+                const newEmotion = {
+                    id: Date.now(),
+                    person: personSelect.value,
+                    date: new Date().toISOString().split('T')[0],
+                    emotions: selectedEmotions,
+                    description: document.getElementById('emotion-description-bienestar').value
+                };
+
+                appData.emotions.push(newEmotion);
+                saveData();
+                populatePersonSelectsBienestar();
+                renderEmotionsHistoryBienestar();
+                updateStats();
+                showNotification('¡Emoción registrada correctamente! ❤️');
+                e.target.reset();
+
+                document.querySelectorAll('#page-bienestar .emotion-tag.active').forEach(tag => {
+                    tag.classList.remove('active');
+                });
+            });
+        }
+
+        // Botón analizar en página bienestar
+        const analyzeBtnBienestar = document.getElementById('analyze-btn-bienestar');
+        if (analyzeBtnBienestar) {
+            analyzeBtnBienestar.addEventListener('click', function() {
+                const resultContainer = document.getElementById('analysis-result-bienestar');
+                if (!resultContainer) return;
+
+                if (appData.emotions.length === 0) {
+                    showNotification('Primero registra algunas emociones', 'error');
+                    return;
+                }
+
+                const emotionCounts = {};
+                const personEmotions = {};
+
+                appData.emotions.forEach(emotion => {
+                    if (!personEmotions[emotion.person]) {
+                        personEmotions[emotion.person] = [];
+                    }
+                    personEmotions[emotion.person].push(...emotion.emotions);
+
+                    emotion.emotions.forEach(e => {
+                        emotionCounts[e] = (emotionCounts[e] || 0) + 1;
+                    });
+                });
+
+                const dominantEmotion = Object.keys(emotionCounts).reduce((a, b) => 
+                    emotionCounts[a] > emotionCounts[b] ? a : b
+                );
+
+                const recommendations = {
+                    'Alegría': 'Mantén el contacto frecuente con estas personas. Las relaciones positivas son clave para tu bienestar.',
+                    'Tristeza': 'Considera hablar sobre tus sentimientos con alguien de confianza o un profesional.',
+                    'Enojo': 'Toma tiempo para reflexionar sobre lo que te molesta. La comunicación asertiva puede ayudar.',
+                    'Amor': 'Cultiva estas relaciones especiales. El amor es fundamental para nuestra salud emocional.',
+                    'Frustración': 'Identifica las causas y busca soluciones prácticas. A veces, un cambio de perspectiva ayuda.',
+                    'Confianza': 'Las relaciones basadas en confianza son valiosas. Continúa siendo honesto y leal.'
+                };
+
+                const analysisHTML = `
+                    <div class="analysis-result">
+                        <h4>Análisis de tus Relaciones 📊</h4>
+                        <p><strong>Emoción predominante:</strong> ${dominantEmotion}</p>
+                        <p><strong>Total de registros:</strong> ${appData.emotions.length}</p>
+                        <p><strong>Personas registradas:</strong> ${Object.keys(personEmotions).length}</p>
+                    </div>
+                    <div class="recommendation">
+                        <h4>Recomendación 💡</h4>
+                        <p>${recommendations[dominantEmotion] || 'Continúa registrando tus emociones para obtener mejores insights.'}</p>
+                    </div>
+                `;
+
+                resultContainer.innerHTML = analysisHTML;
+                showNotification('Análisis completado ✨');
+            });
+        }
+
+        // Cerrar modal al hacer clic fuera
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeAllModals();
+                }
+            });
+        });
+
+    </script>
+</body>
+</html>
